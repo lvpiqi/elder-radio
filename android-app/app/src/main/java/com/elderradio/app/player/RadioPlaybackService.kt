@@ -8,6 +8,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
@@ -16,11 +17,14 @@ import com.elderradio.app.MainActivity
 import com.elderradio.app.R
 
 /**
- * 轻量前台保活服务（替代易在国产机/混淆下挂死的跨进程 MediaController 绑定）：
+ * 轻量前台保活服务：
  * - 熄屏/切回桌面持续流畅播放不被系统杀后台
+ * - 播放时持有 WifiLock，防止国产手机息屏几分钟后 Wi-Fi 休眠降速导致卡顿
  * - 通知栏显示当前电台名，点击直接回到收音机首页
  */
 class RadioPlaybackService : Service() {
+
+    private var wifiLock: WifiManager.WifiLock? = null
 
     companion object {
         private const val CHANNEL_ID = "elder_radio_playback_channel"
@@ -64,6 +68,7 @@ class RadioPlaybackService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
+            releaseWifiLock()
             stopForegroundCompat()
             stopSelf()
             return START_NOT_STICKY
@@ -74,6 +79,7 @@ class RadioPlaybackService : Service() {
         val notification = buildNotification(title, isPlaying)
 
         if (isPlaying) {
+            acquireWifiLock()
             runCatching {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     startForeground(
@@ -86,12 +92,46 @@ class RadioPlaybackService : Service() {
                 }
             }
         } else {
+            releaseWifiLock()
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             nm?.notify(NOTIF_ID, notification)
             stopForegroundCompat()
         }
 
         return START_STICKY
+    }
+
+    override fun onDestroy() {
+        releaseWifiLock()
+        super.onDestroy()
+    }
+
+    private fun acquireWifiLock() {
+        runCatching {
+            if (wifiLock == null) {
+                val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return
+                val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                } else {
+                    @Suppress("DEPRECATION")
+                    WifiManager.WIFI_MODE_FULL_HIGH_PERF
+                }
+                wifiLock = wm.createWifiLock(mode, "ElderRadio:WifiLock").apply {
+                    setReferenceCounted(false)
+                }
+            }
+            if (wifiLock?.isHeld == false) {
+                wifiLock?.acquire()
+            }
+        }
+    }
+
+    private fun releaseWifiLock() {
+        runCatching {
+            if (wifiLock?.isHeld == true) {
+                wifiLock?.release()
+            }
+        }
     }
 
     private fun stopForegroundCompat() {

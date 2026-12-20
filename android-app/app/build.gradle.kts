@@ -12,8 +12,8 @@ android {
         applicationId = "com.elderradio.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -88,10 +88,11 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
 
-    // AndroidX Media3 (ExoPlayer + HLS，进程内直连播放更稳更轻)
+    // AndroidX Media3 (ExoPlayer + HLS + OkHttp 长连接复用，防卡顿最稳最轻)
     val media3Version = "1.5.0"
     implementation("androidx.media3:media3-exoplayer:$media3Version")
     implementation("androidx.media3:media3-exoplayer-hls:$media3Version")
+    implementation("androidx.media3:media3-datasource-okhttp:$media3Version")
 
     // 轻量本地持久化（收藏 / 城市 / 字号 / 主题 / 语音播报开关）
     implementation("androidx.datastore:datastore-preferences:1.1.1")

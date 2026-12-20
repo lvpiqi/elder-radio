@@ -1,10 +1,10 @@
 {
   "catalogVersion": 20261220,
   "updatedAt": "2026-12-20",
-  "latestAppVersionCode": 4,
-  "latestAppVersionName": "1.0.3",
-  "releaseNotes": "1. 首页收藏严格去重，已收藏电台仅置顶显示一次不重复；2. 优化卡片排版消除台名孤字折行，统一播放/未播放卡片高度；3. 未收藏时隐藏空框并精炼顶底高度，一屏可看更多电台。",
-  "apkDownloadUrl": "https://github.com/lvpiqi/elder-radio/releases/download/v1.0.3/ElderRadio-v1.0.3.apk",
+  "latestAppVersionCode": 5,
+  "latestAppVersionName": "1.0.4",
+  "releaseNotes": "流畅度专项大升级：接入 OkHttp HTTP/2 长连接复用，启用 30~60 秒大缓冲护城河 + 28 秒直播安全偏移 + 锁死 1.0x 匀速，优先轻量纯 AAC HLS 切片并新增息屏 WifiLock 保活，连续收听如实体收音机般稳畅不卡顿。",
+  "apkDownloadUrl": "https://github.com/lvpiqi/elder-radio/releases/download/v1.0.4/ElderRadio-v1.0.4.apk",
   "stations": [
     {
       "id": "st_001",
