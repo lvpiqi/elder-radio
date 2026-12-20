@@ -1,10 +1,10 @@
 {
   "catalogVersion": 20261220,
   "updatedAt": "2026-12-20",
-  "latestAppVersionCode": 3,
-  "latestAppVersionName": "1.0.2",
-  "releaseNotes": "1. 彻底修复手机系统开启大字号时的按钮错位与文字截断；2. 重构为进程内直连 ExoPlayer + 显式 HLS 解析，修复一直“连接中”问题，点击即响并支持 12 秒超时与主备线路自动切换。",
-  "apkDownloadUrl": "https://github.com/lvpiqi/elder-radio/releases/download/v1.0.2/ElderRadio-v1.0.2.apk",
+  "latestAppVersionCode": 4,
+  "latestAppVersionName": "1.0.3",
+  "releaseNotes": "1. 首页收藏严格去重，已收藏电台仅置顶显示一次不重复；2. 优化卡片排版消除台名孤字折行，统一播放/未播放卡片高度；3. 未收藏时隐藏空框并精炼顶底高度，一屏可看更多电台。",
+  "apkDownloadUrl": "https://github.com/lvpiqi/elder-radio/releases/download/v1.0.3/ElderRadio-v1.0.3.apk",
   "stations": [
     {
       "id": "st_001",

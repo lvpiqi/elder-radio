@@ -245,14 +245,23 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     private fun rebuildStationLists() {
         val region = _uiState.value.region
         val mergedAll = (baseStations + onlineLocalStations).distinctBy { it.streamUrl }
-        val local = repository.filterLocalStations(mergedAll, region)
-        val national = repository.filterNationalStations(baseStations)
+        val rawLocal = repository.filterLocalStations(mergedAll, region)
+        val rawNational = repository.filterNationalStations(baseStations)
 
         val stationById = buildMap {
             latestPrefs.savedFavoriteStations.forEach { put(it.id, it) }
             mergedAll.forEach { put(it.id, it) }
         }
-        val favorites = latestPrefs.favoriteIds.mapNotNull { stationById[it] }
+        val favorites = latestPrefs.favoriteIds.mapNotNull { stationById[it] }.distinctBy { it.streamUrl }
+
+        // 首页严格去重：已在“我的收藏”置顶展示的电台，不再重复出现在本地电台和全国精选里
+        val favIdSet = favorites.map { it.id }.toSet()
+        val favUrlSet = favorites.map { it.streamUrl }.toSet()
+        val local = rawLocal.filter { it.id !in favIdSet && it.streamUrl !in favUrlSet }
+        val localUrlSet = local.map { it.streamUrl }.toSet()
+        val national = rawNational.filter {
+            it.id !in favIdSet && it.streamUrl !in favUrlSet && it.streamUrl !in localUrlSet
+        }
 
         _uiState.update { state ->
             val fallbackCurrent = state.playback.currentStation
