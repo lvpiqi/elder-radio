@@ -8,6 +8,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
@@ -75,6 +77,11 @@ val DarkElderPalette = ElderPalette(
 val LocalElderPalette = staticCompositionLocalOf { LightElderPalette }
 val LocalFontScale = staticCompositionLocalOf { 1.0f }
 
+/**
+ * 适老化独立字号体系：
+ * 锁定系统 fontScale 为 1.0f，防止与国产手机系统“老年模式 1.5x 大字”双重叠加导致按钮撑爆、错位截断；
+ * 由 APP 内部提供精准可控的“标准大字 (1.0f)”与“超大关怀 (1.12f)”两档字号。
+ */
 @Composable
 fun ElderRadioTheme(
     darkTheme: Boolean,
@@ -82,7 +89,10 @@ fun ElderRadioTheme(
     content: @Composable () -> Unit
 ) {
     val palette = if (darkTheme) DarkElderPalette else LightElderPalette
-    val scale = if (extraLargeFont) 1.15f else 1.0f
+    val appScale = if (extraLargeFont) 1.12f else 1.0f
+    val currentDensity = LocalDensity.current
+    val controlledDensity = Density(density = currentDensity.density, fontScale = 1.0f)
+
     val m3Scheme = if (darkTheme) {
         darkColorScheme(
             primary = palette.accent,
@@ -100,10 +110,12 @@ fun ElderRadioTheme(
             onSurface = palette.text
         )
     }
+
     MaterialTheme(colorScheme = m3Scheme) {
         CompositionLocalProvider(
+            LocalDensity provides controlledDensity,
             LocalElderPalette provides palette,
-            LocalFontScale provides scale,
+            LocalFontScale provides appScale,
             content = content
         )
     }

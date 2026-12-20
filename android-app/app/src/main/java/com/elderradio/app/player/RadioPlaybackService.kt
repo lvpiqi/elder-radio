@@ -1,87 +1,144 @@
 package com.elderradio.app.player
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
 import android.content.Intent
-import androidx.annotation.OptIn
-import androidx.media3.common.AudioAttributes
-import androidx.media3.common.C
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import androidx.media3.session.MediaSession
-import androidx.media3.session.MediaSessionService
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.IBinder
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.elderradio.app.MainActivity
+import com.elderradio.app.R
 
 /**
- * 后台音频播放前台服务（Media3 MediaSessionService）：
- * - 熄屏 / 切回桌面持续流畅播放
- * - 通知栏自动显示大号播放控制与当前电台名
- * - 自动处理音频焦点（来电/微信语音自动暂停，挂断恢复）
- * - 蓝牙/耳机断开自动暂停（防止误外放）
- * - 支持 HTTP/HTTPS 跨协议 302 重定向与 HLS (.m3u8) / MP3 / AAC
+ * 轻量前台保活服务（替代易在国产机/混淆下挂死的跨进程 MediaController 绑定）：
+ * - 熄屏/切回桌面持续流畅播放不被系统杀后台
+ * - 通知栏显示当前电台名，点击直接回到收音机首页
  */
-class RadioPlaybackService : MediaSessionService() {
+class RadioPlaybackService : Service() {
 
-    private var mediaSession: MediaSession? = null
+    companion object {
+        private const val CHANNEL_ID = "elder_radio_playback_channel"
+        private const val NOTIF_ID = 1001
+        private const val EXTRA_TITLE = "extra_title"
+        private const val EXTRA_PLAYING = "extra_playing"
+        private const val ACTION_UPDATE = "com.elderradio.app.ACTION_UPDATE_NOTIFICATION"
+        private const val ACTION_STOP = "com.elderradio.app.ACTION_STOP_SERVICE"
 
-    @OptIn(UnstableApi::class)
+        fun updateNotification(context: Context, stationName: String, isPlaying: Boolean) {
+            runCatching {
+                val intent = Intent(context, RadioPlaybackService::class.java).apply {
+                    action = ACTION_UPDATE
+                    putExtra(EXTRA_TITLE, stationName)
+                    putExtra(EXTRA_PLAYING, isPlaying)
+                }
+                if (isPlaying) {
+                    ContextCompat.startForegroundService(context, intent)
+                } else {
+                    context.startService(intent)
+                }
+            }
+        }
+
+        fun stop(context: Context) {
+            runCatching {
+                val intent = Intent(context, RadioPlaybackService::class.java).apply {
+                    action = ACTION_STOP
+                }
+                context.startService(intent)
+            }
+        }
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
     override fun onCreate() {
         super.onCreate()
+        ensureChannel()
+    }
 
-        val httpDataSourceFactory = DefaultHttpDataSource.Factory()
-            .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(10_000)
-            .setReadTimeoutMs(15_000)
-            .setUserAgent("Mozilla/5.0 (Linux; Android 13) ElderRadio/1.0")
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) {
+            stopForegroundCompat()
+            stopSelf()
+            return START_NOT_STICKY
+        }
 
-        val mediaSourceFactory = DefaultMediaSourceFactory(this)
-            .setDataSourceFactory(httpDataSourceFactory)
+        val title = intent?.getStringExtra(EXTRA_TITLE).orEmpty().ifBlank { "大字收音机" }
+        val isPlaying = intent?.getBooleanExtra(EXTRA_PLAYING, true) ?: true
+        val notification = buildNotification(title, isPlaying)
 
-        val audioAttributes = AudioAttributes.Builder()
-            .setUsage(C.USAGE_MEDIA)
-            .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
-            .build()
+        if (isPlaying) {
+            runCatching {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    startForeground(
+                        NOTIF_ID,
+                        notification,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                    )
+                } else {
+                    startForeground(NOTIF_ID, notification)
+                }
+            }
+        } else {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            nm?.notify(NOTIF_ID, notification)
+            stopForegroundCompat()
+        }
 
-        val player = ExoPlayer.Builder(this)
-            .setMediaSourceFactory(mediaSourceFactory)
-            .setAudioAttributes(audioAttributes, true)
-            .setHandleAudioBecomingNoisy(true)
-            .setWakeMode(C.WAKE_MODE_NETWORK)
-            .build()
+        return START_STICKY
+    }
 
+    private fun stopForegroundCompat() {
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_DETACH)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(false)
+            }
+        }
+    }
+
+    private fun ensureChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "收音机后台播放",
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                description = "保持熄屏和切后台时收音机持续流畅播放"
+                setShowBadge(false)
+            }
+            nm.createNotificationChannel(channel)
+        }
+    }
+
+    private fun buildNotification(stationName: String, isPlaying: Boolean): Notification {
         val launchIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-        val sessionActivity = PendingIntent.getActivity(
+        val pi = PendingIntent.getActivity(
             this,
             0,
             launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        mediaSession = MediaSession.Builder(this, player)
-            .setSessionActivity(sessionActivity)
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(stationName)
+            .setContentText(if (isPlaying) "正在播放 · 点击返回大字收音机" else "已暂停 · 点击继续收听")
+            .setContentIntent(pi)
+            .setOngoing(isPlaying)
+            .setSilent(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
             .build()
-    }
-
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
-        return mediaSession
-    }
-
-    override fun onTaskRemoved(rootIntent: Intent?) {
-        val player = mediaSession?.player
-        if (player == null || !player.playWhenReady) {
-            stopSelf()
-        }
-    }
-
-    override fun onDestroy() {
-        mediaSession?.run {
-            player.release()
-            release()
-            mediaSession = null
-        }
-        super.onDestroy()
     }
 }

@@ -1,19 +1,23 @@
 package com.elderradio.app.player
 
-import android.content.ComponentName
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import androidx.core.content.ContextCompat
+import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
-import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
-import androidx.media3.session.MediaController
-import androidx.media3.session.SessionToken
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import com.elderradio.app.data.model.RadioStation
-import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,6 +38,13 @@ data class PlaybackUiState(
     val sleepRemainingMinutes: Int = 0
 )
 
+/**
+ * 直连进程内 ExoPlayer 的高可靠播放控制器：
+ * - 0 毫秒启动播放，彻底规避跨进程 MediaController 绑定卡死在“连接中…”的问题
+ * - 显式实例化 HlsMediaSource / ProgressiveMediaSource，100% 免疫 R8 混淆导致的 HLS 反射失败
+ * - 12 秒缓冲超时保护 + 自动主/备流切换（HLS <-> MP3），永不死转圈
+ * - 配合 RadioPlaybackService 实现熄屏后台播放、来电自动暂停、断网恢复续播、睡眠定时关闭
+ */
 class RadioPlayerController(
     private val context: Context,
     private val scope: CoroutineScope
@@ -44,12 +55,14 @@ class RadioPlayerController(
     private val _state = MutableStateFlow(PlaybackUiState(isNetworkAvailable = checkNetworkNow()))
     val state: StateFlow<PlaybackUiState> = _state.asStateFlow()
 
-    private var controllerFuture: ListenableFuture<MediaController>? = null
-    private var controller: MediaController? = null
-    private var pendingStation: RadioStation? = null
+    private var player: ExoPlayer? = null
+    private var httpDataSourceFactory: DefaultHttpDataSource.Factory? = null
 
     private var reconnectJob: Job? = null
+    private var timeoutJob: Job? = null
     private var reconnectAttempts = 0
+    private var currentStreamUrlInUse: String = ""
+    private var triedAlternateUrl = false
     private var shouldResumeOnNetworkBack = false
 
     private var sleepJob: Job? = null
@@ -72,6 +85,7 @@ class RadioPlayerController(
                     if (_state.value.isPlaying || _state.value.isBuffering) {
                         shouldResumeOnNetworkBack = true
                     }
+                    timeoutJob?.cancel()
                     _state.update {
                         it.copy(
                             isNetworkAvailable = false,
@@ -87,15 +101,20 @@ class RadioPlayerController(
 
     private val playerListener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
+            if (isPlaying) {
+                timeoutJob?.cancel()
+                reconnectAttempts = 0
+                _state.value.currentStation?.let {
+                    RadioPlaybackService.updateNotification(context, it.name, isPlaying = true)
+                }
+            }
             _state.update {
                 it.copy(
                     isPlaying = isPlaying,
+                    isBuffering = if (isPlaying) false else it.isBuffering,
                     isReconnecting = if (isPlaying) false else it.isReconnecting,
                     statusBanner = if (isPlaying) null else it.statusBanner
                 )
-            }
-            if (isPlaying) {
-                reconnectAttempts = 0
             }
         }
 
@@ -105,75 +124,87 @@ class RadioPlayerController(
                     _state.update { it.copy(isBuffering = true) }
                 }
                 Player.STATE_READY -> {
+                    timeoutJob?.cancel()
                     reconnectAttempts = 0
-                    _state.update { it.copy(isBuffering = false, isReconnecting = false, statusBanner = null) }
+                    val playingNow = player?.isPlaying == true
+                    _state.update {
+                        it.copy(
+                            isPlaying = playingNow,
+                            isBuffering = false,
+                            isReconnecting = false,
+                            statusBanner = null
+                        )
+                    }
                 }
-                Player.STATE_ENDED, Player.STATE_IDLE -> {
+                Player.STATE_ENDED -> {
+                    timeoutJob?.cancel()
+                    // 直播流意外结束时自动尝试重连
+                    if (checkNetworkNow() && reconnectAttempts < 2) {
+                        reconnectAttempts++
+                        scheduleReconnect()
+                    } else {
+                        _state.update { it.copy(isPlaying = false, isBuffering = false) }
+                    }
+                }
+                Player.STATE_IDLE -> {
                     _state.update { it.copy(isBuffering = false) }
                 }
             }
         }
 
         override fun onPlayerError(error: PlaybackException) {
-            val online = checkNetworkNow()
-            if (!online) {
-                shouldResumeOnNetworkBack = true
-                _state.update {
-                    it.copy(
-                        isPlaying = false,
-                        isBuffering = false,
-                        isReconnecting = false,
-                        isNetworkAvailable = false,
-                        statusBanner = "当前没有连接网络，请打开 Wi-Fi 或移动数据"
-                    )
-                }
-                return
-            }
-
-            if (reconnectAttempts < 3) {
-                reconnectAttempts++
-                scheduleReconnect()
-            } else {
-                _state.update {
-                    it.copy(
-                        isPlaying = false,
-                        isBuffering = false,
-                        isReconnecting = false,
-                        statusBanner = "该电台暂时无法连接，请点“下一台”试试其他台"
-                    )
-                }
-            }
+            timeoutJob?.cancel()
+            handlePlaybackFailure("信号中断")
         }
     }
 
+    @OptIn(UnstableApi::class)
     fun connect() {
         runCatching { connectivityManager?.registerDefaultNetworkCallback(networkCallback) }
 
-        runCatching {
-            val token = SessionToken(context, ComponentName(context, RadioPlaybackService::class.java))
-            val future = MediaController.Builder(context, token).buildAsync()
-            controllerFuture = future
-            future.addListener({
-                val mc = runCatching { future.get() }.getOrNull() ?: return@addListener
-                controller = mc
-                mc.addListener(playerListener)
-                _state.update {
-                    it.copy(
-                        isPlaying = mc.isPlaying,
-                        isBuffering = mc.playbackState == Player.STATE_BUFFERING
-                    )
-                }
-                pendingStation?.let {
-                    pendingStation = null
-                    playStation(it)
-                }
-            }, ContextCompat.getMainExecutor(context))
-        }
+        if (player != null) return
+
+        val httpFactory = DefaultHttpDataSource.Factory()
+            .setAllowCrossProtocolRedirects(true)
+            .setConnectTimeoutMs(8_000)
+            .setReadTimeoutMs(10_000)
+            .setUserAgent("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 ElderRadio/1.0")
+        httpDataSourceFactory = httpFactory
+
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(
+                /* minBufferMs = */ 2_000,
+                /* maxBufferMs = */ 15_000,
+                /* bufferForPlaybackMs = */ 800,
+                /* bufferForPlaybackAfterRebufferMs = */ 1_500
+            )
+            .build()
+
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(C.USAGE_MEDIA)
+            .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+            .build()
+
+        val exo = ExoPlayer.Builder(context)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(context).setDataSourceFactory(httpFactory))
+            .setLoadControl(loadControl)
+            .setAudioAttributes(audioAttributes, true)
+            .setHandleAudioBecomingNoisy(true)
+            .setWakeMode(C.WAKE_MODE_NETWORK)
+            .build()
+
+        exo.addListener(playerListener)
+        player = exo
     }
 
-    fun playStation(station: RadioStation, isRetry: Boolean = false) {
+    @OptIn(UnstableApi::class)
+    fun playStation(station: RadioStation, isRetry: Boolean = false, overrideUrl: String? = null) {
         reconnectJob?.cancel()
-        if (!isRetry) reconnectAttempts = 0
+        timeoutJob?.cancel()
+        if (!isRetry) {
+            reconnectAttempts = 0
+            triedAlternateUrl = false
+        }
 
         if (!checkNetworkNow()) {
             shouldResumeOnNetworkBack = true
@@ -189,50 +220,69 @@ class RadioPlayerController(
             return
         }
 
+        if (player == null) connect()
+        val exo = player ?: return
+        val httpFactory = httpDataSourceFactory ?: return
+
+        val targetUrl = overrideUrl ?: station.streamUrl
+        currentStreamUrlInUse = targetUrl
+
         _state.update {
             it.copy(
                 currentStation = station,
+                isPlaying = false,
                 isBuffering = true,
                 isReconnecting = isRetry,
                 isNetworkAvailable = true,
-                statusBanner = if (isRetry) "信号波动，正在为您自动重新连接…" else null
+                statusBanner = if (isRetry) "正在自动切换线路重连…" else null
             )
         }
 
-        val mc = controller
-        if (mc == null) {
-            pendingStation = station
-            return
+        runCatching {
+            val mediaItem = MediaItem.fromUri(targetUrl)
+            val isHls = targetUrl.contains(".m3u8", ignoreCase = true)
+            val mediaSource = if (isHls) {
+                HlsMediaSource.Factory(httpFactory)
+                    .setAllowChunklessPreparation(true)
+                    .createMediaSource(mediaItem)
+            } else {
+                ProgressiveMediaSource.Factory(httpFactory)
+                    .createMediaSource(mediaItem)
+            }
+
+            exo.stop()
+            exo.setMediaSource(mediaSource)
+            exo.prepare()
+            exo.playWhenReady = true
+            startConnectTimeoutWatchdog()
+        }.onFailure {
+            handlePlaybackFailure("线路异常")
         }
-
-        val mediaItem = MediaItem.Builder()
-            .setMediaId(station.id)
-            .setUri(station.streamUrl)
-            .setMediaMetadata(
-                MediaMetadata.Builder()
-                    .setTitle(station.name)
-                    .setArtist("${station.freq} · ${station.desc}")
-                    .build()
-            )
-            .build()
-
-        mc.setMediaItem(mediaItem)
-        mc.prepare()
-        mc.play()
     }
 
     fun togglePlayPause(fallbackStation: RadioStation?) {
-        val mc = controller
+        val exo = player
         val current = _state.value.currentStation ?: fallbackStation
-        if (mc == null) {
+        if (exo == null) {
             if (current != null) playStation(current)
             return
         }
-        if (mc.isPlaying || _state.value.isBuffering) {
+        if (exo.isPlaying || _state.value.isBuffering) {
             reconnectJob?.cancel()
+            timeoutJob?.cancel()
             shouldResumeOnNetworkBack = false
-            mc.pause()
-            _state.update { it.copy(isPlaying = false, isBuffering = false, isReconnecting = false) }
+            exo.pause()
+            if (current != null) {
+                RadioPlaybackService.updateNotification(context, current.name, isPlaying = false)
+            }
+            _state.update {
+                it.copy(
+                    isPlaying = false,
+                    isBuffering = false,
+                    isReconnecting = false,
+                    statusBanner = null
+                )
+            }
         } else if (current != null) {
             playStation(current)
         }
@@ -252,7 +302,10 @@ class RadioPlayerController(
                 remaining--
                 _state.update { it.copy(sleepRemainingMinutes = remaining) }
             }
-            controller?.pause()
+            player?.pause()
+            _state.value.currentStation?.let {
+                RadioPlaybackService.updateNotification(context, it.name, isPlaying = false)
+            }
             _state.update {
                 it.copy(
                     isPlaying = false,
@@ -261,6 +314,71 @@ class RadioPlayerController(
                     statusBanner = "定时时间已到，已自动停止播放"
                 )
             }
+        }
+    }
+
+    /** 12 秒连接超时保护：防止弱网或失效源永远死卡“连接中…” */
+    private fun startConnectTimeoutWatchdog() {
+        timeoutJob?.cancel()
+        timeoutJob = scope.launch {
+            delay(12_000L)
+            val s = _state.value
+            if (s.isBuffering && !s.isPlaying) {
+                handlePlaybackFailure("连接超时")
+            }
+        }
+    }
+
+    private fun handlePlaybackFailure(reason: String) {
+        val station = _state.value.currentStation ?: return
+        if (!checkNetworkNow()) {
+            shouldResumeOnNetworkBack = true
+            _state.update {
+                it.copy(
+                    isPlaying = false,
+                    isBuffering = false,
+                    isReconnecting = false,
+                    isNetworkAvailable = false,
+                    statusBanner = "当前没有连接网络，请打开 Wi-Fi 或移动数据"
+                )
+            }
+            return
+        }
+
+        // 优先尝试自动切换备用协议（HLS m3u8 <-> MP3 直链）
+        if (!triedAlternateUrl) {
+            val alt = buildAlternateStreamUrl(currentStreamUrlInUse)
+            if (alt != null && alt != currentStreamUrlInUse) {
+                triedAlternateUrl = true
+                playStation(station, isRetry = true, overrideUrl = alt)
+                return
+            }
+        }
+
+        if (reconnectAttempts < 2) {
+            reconnectAttempts++
+            scheduleReconnect()
+        } else {
+            player?.stop()
+            _state.update {
+                it.copy(
+                    isPlaying = false,
+                    isBuffering = false,
+                    isReconnecting = false,
+                    statusBanner = "当前电台$reason，请点“下一台”换个台听"
+                )
+            }
+        }
+    }
+
+    /** 针对国内 qtfm / qingting 源自动推导备用线路（m3u8 <-> mp3 互备） */
+    private fun buildAlternateStreamUrl(url: String): String? {
+        val idMatch = Regex("/live/(\\d+)").find(url) ?: return null
+        val cid = idMatch.groupValues[1]
+        return if (url.contains(".m3u8", ignoreCase = true)) {
+            "http://lhttp.qingting.fm/live/$cid/64k.mp3"
+        } else {
+            "https://ls-hw.qtfm.cn/live/$cid/64k.m3u8"
         }
     }
 
@@ -275,8 +393,8 @@ class RadioPlayerController(
             )
         }
         reconnectJob = scope.launch {
-            delay(2_000L * reconnectAttempts)
-            playStation(station, isRetry = true)
+            delay(1_800L * reconnectAttempts)
+            playStation(station, isRetry = true, overrideUrl = currentStreamUrlInUse)
         }
     }
 
@@ -291,11 +409,14 @@ class RadioPlayerController(
 
     fun release() {
         reconnectJob?.cancel()
+        timeoutJob?.cancel()
         sleepJob?.cancel()
         runCatching { connectivityManager?.unregisterNetworkCallback(networkCallback) }
-        runCatching { controller?.removeListener(playerListener) }
-        runCatching { controllerFuture?.let { MediaController.releaseFuture(it) } }
-        controller = null
-        controllerFuture = null
+        RadioPlaybackService.stop(context)
+        runCatching {
+            player?.removeListener(playerListener)
+            player?.release()
+        }
+        player = null
     }
 }

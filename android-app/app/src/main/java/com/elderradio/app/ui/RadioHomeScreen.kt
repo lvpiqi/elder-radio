@@ -191,16 +191,15 @@ fun RadioHomeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "📻 ${state.region.displayName}及本省电台",
+                            text = "本地电台 · ${state.region.displayName}",
                             color = palette.text,
-                            fontSize = scaledSp(20.5f),
+                            fontSize = scaledSp(20f),
                             fontWeight = FontWeight.Black,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        // 首页本地栏直接放一个轻巧大字“更新”按钮，方便一键刷新本地新台
                         Surface(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(99.dp))
@@ -210,10 +209,12 @@ fun RadioHomeScreen(
                             border = BorderStroke(1.5.dp, palette.accent)
                         ) {
                             Text(
-                                text = if (state.isUpdatingOnline) "更新中…" else "🔄 在线更新",
+                                text = if (state.isUpdatingOnline) "更新中…" else "在线更新",
                                 color = palette.accent,
                                 fontSize = scaledSp(14.5f),
                                 fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                softWrap = false,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                             )
                         }
@@ -260,7 +261,7 @@ fun RadioHomeScreen(
                 item(key = "header_national") {
                     Spacer(modifier = Modifier.height(6.dp))
                     SectionHeader(
-                        title = "🇨🇳 央广 · 全国常听",
+                        title = "央广 · 全国常听",
                         badge = "经典精选"
                     )
                 }
@@ -436,7 +437,7 @@ private fun TopBar(
             Surface(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 52.dp)
+                    .heightIn(min = 50.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .clickable(onClick = onCityClick),
                 shape = RoundedCornerShape(14.dp),
@@ -444,12 +445,12 @@ private fun TopBar(
                 border = BorderStroke(2.dp, palette.border)
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "📍 $cityLabel",
+                        text = cityLabel,
                         color = palette.text,
                         fontSize = scaledSp(19.5f),
                         fontWeight = FontWeight.ExtraBold,
@@ -465,10 +466,12 @@ private fun TopBar(
                             .padding(horizontal = 8.dp, vertical = 3.dp)
                     ) {
                         Text(
-                            text = "切换",
+                            text = "换城",
                             color = palette.accent,
                             fontSize = scaledSp(14.5f),
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -477,7 +480,7 @@ private fun TopBar(
             val timerActive = sleepMinutes > 0
             Surface(
                 modifier = Modifier
-                    .heightIn(min = 52.dp)
+                    .heightIn(min = 50.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .clickable(onClick = onTimerClick),
                 shape = RoundedCornerShape(14.dp),
@@ -485,22 +488,23 @@ private fun TopBar(
                 border = BorderStroke(2.dp, if (timerActive) palette.accent else palette.border)
             ) {
                 Box(
-                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (timerActive) "⏰ ${sleepMinutes}分" else "⏰ 定时",
+                        text = if (timerActive) "${sleepMinutes}分关" else "定时",
                         color = if (timerActive) palette.accent else palette.text,
-                        fontSize = scaledSp(16f),
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1
+                        fontSize = scaledSp(16.5f),
+                        fontWeight = FontWeight.ExtraBold,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
 
             Surface(
                 modifier = Modifier
-                    .heightIn(min = 52.dp)
+                    .heightIn(min = 50.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .clickable(onClick = onSettingsClick),
                 shape = RoundedCornerShape(14.dp),
@@ -508,15 +512,16 @@ private fun TopBar(
                 border = BorderStroke(2.dp, if (hasAppUpdate) palette.accent else palette.border)
             ) {
                 Box(
-                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
+                    modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (hasAppUpdate) "设置·新" else "设置",
+                        text = if (hasAppUpdate) "新版" else "设置",
                         color = if (hasAppUpdate) palette.accent else palette.text,
-                        fontSize = scaledSp(16f),
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1
+                        fontSize = scaledSp(16.5f),
+                        fontWeight = FontWeight.ExtraBold,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
@@ -601,46 +606,42 @@ private fun StationBigCard(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (isCurrent) {
-                        val badgeText = when {
-                            isBuffering -> "连接中…"
-                            isPlaying -> "● 正在播放"
-                            else -> "已暂停"
-                        }
+                if (isCurrent) {
+                    val badgeText = when {
+                        isBuffering -> "正在连接…"
+                        isPlaying -> "● 正在播放"
+                        else -> "已暂停"
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(99.dp))
                                 .background(palette.accent)
-                                .padding(horizontal = 9.dp, vertical = 3.dp)
+                                .padding(horizontal = 10.dp, vertical = 3.dp)
                         ) {
                             Text(
                                 text = badgeText,
                                 color = Color.White,
-                                fontSize = scaledSp(13.5f),
-                                fontWeight = FontWeight.Bold
+                                fontSize = scaledSp(14f),
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                softWrap = false
                             )
                         }
-                    } else if (station.freq.isNotBlank()) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(palette.btnBg)
-                                .padding(horizontal = 7.dp, vertical = 2.dp)
-                        ) {
+                        if (station.freq.isNotBlank()) {
                             Text(
                                 text = station.freq,
-                                color = palette.text,
-                                fontSize = scaledSp(14f),
+                                color = palette.accent,
+                                fontSize = scaledSp(14.5f),
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1
                             )
                         }
                     }
-
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = station.desc,
                         color = palette.subText,
@@ -649,6 +650,38 @@ private fun StationBigCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                } else {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        if (station.freq.isNotBlank()) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(palette.btnBg)
+                                    .padding(horizontal = 7.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = station.freq,
+                                    color = palette.text,
+                                    fontSize = scaledSp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
+                        }
+                        Text(
+                            text = station.desc,
+                            color = palette.subText,
+                            fontSize = scaledSp(15.5f),
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
 
@@ -754,40 +787,42 @@ private fun BottomPlayerDock(
                         onClick = onPrevious,
                         modifier = Modifier
                             .weight(1f)
-                            .height(62.dp),
+                            .height(60.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = palette.btnBg,
                             contentColor = palette.btnText
                         ),
                         border = BorderStroke(2.dp, palette.border),
-                        contentPadding = PaddingValues(horizontal = 6.dp)
+                        contentPadding = PaddingValues(horizontal = 4.dp)
                     ) {
                         Text(
-                            text = "⏮ 上一台",
-                            fontSize = scaledSp(17f),
+                            text = "上一台",
+                            fontSize = scaledSp(18.5f),
                             fontWeight = FontWeight.ExtraBold,
-                            maxLines = 1
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
                     Button(
                         onClick = onTogglePlayPause,
                         modifier = Modifier
-                            .weight(1.35f)
-                            .height(62.dp),
+                            .weight(1.3f)
+                            .height(60.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = palette.accent,
                             contentColor = Color.White
                         ),
-                        contentPadding = PaddingValues(horizontal = 8.dp)
+                        contentPadding = PaddingValues(horizontal = 4.dp)
                     ) {
                         Text(
-                            text = if (isPlaying || isBuffering) "⏸ 暂停" else "▶ 播放",
+                            text = if (isPlaying || isBuffering) "暂停" else "播放",
                             fontSize = scaledSp(21f),
                             fontWeight = FontWeight.Black,
-                            maxLines = 1
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
@@ -795,20 +830,21 @@ private fun BottomPlayerDock(
                         onClick = onNext,
                         modifier = Modifier
                             .weight(1f)
-                            .height(62.dp),
+                            .height(60.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = palette.btnBg,
                             contentColor = palette.btnText
                         ),
                         border = BorderStroke(2.dp, palette.border),
-                        contentPadding = PaddingValues(horizontal = 6.dp)
+                        contentPadding = PaddingValues(horizontal = 4.dp)
                     ) {
                         Text(
-                            text = "下一台 ⏭",
-                            fontSize = scaledSp(17f),
+                            text = "下一台",
+                            fontSize = scaledSp(18.5f),
                             fontWeight = FontWeight.ExtraBold,
-                            maxLines = 1
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -820,19 +856,23 @@ private fun BottomPlayerDock(
                 ) {
                     OutlinedButton(
                         onClick = onVolumeDown,
-                        modifier = Modifier.height(46.dp),
+                        modifier = Modifier
+                            .widthIn(min = 82.dp)
+                            .height(46.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = palette.bg,
                             contentColor = palette.text
                         ),
                         border = BorderStroke(2.dp, palette.border),
-                        contentPadding = PaddingValues(horizontal = 12.dp)
+                        contentPadding = PaddingValues(horizontal = 10.dp)
                     ) {
                         Text(
-                            text = "🔈 音量-",
-                            fontSize = scaledSp(15.5f),
-                            fontWeight = FontWeight.ExtraBold
+                            text = "音量 -",
+                            fontSize = scaledSp(16.5f),
+                            fontWeight = FontWeight.ExtraBold,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
@@ -856,27 +896,33 @@ private fun BottomPlayerDock(
                     Text(
                         text = "$volumePercent%",
                         color = palette.subText,
-                        fontSize = scaledSp(14.5f),
+                        fontSize = scaledSp(15f),
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.widthIn(min = 42.dp),
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.widthIn(min = 44.dp),
                         textAlign = TextAlign.End
                     )
 
                     OutlinedButton(
                         onClick = onVolumeUp,
-                        modifier = Modifier.height(46.dp),
+                        modifier = Modifier
+                            .widthIn(min = 82.dp)
+                            .height(46.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = palette.bg,
                             contentColor = palette.text
                         ),
                         border = BorderStroke(2.dp, palette.border),
-                        contentPadding = PaddingValues(horizontal = 12.dp)
+                        contentPadding = PaddingValues(horizontal = 10.dp)
                     ) {
                         Text(
-                            text = "🔊 音量+",
-                            fontSize = scaledSp(15.5f),
-                            fontWeight = FontWeight.ExtraBold
+                            text = "音量 +",
+                            fontSize = scaledSp(16.5f),
+                            fontWeight = FontWeight.ExtraBold,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
