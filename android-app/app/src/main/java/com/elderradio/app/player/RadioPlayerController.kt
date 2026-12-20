@@ -38,6 +38,9 @@ class RadioPlayerController(
     private val context: Context,
     private val scope: CoroutineScope
 ) {
+    private val connectivityManager =
+        context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+
     private val _state = MutableStateFlow(PlaybackUiState(isNetworkAvailable = checkNetworkNow()))
     val state: StateFlow<PlaybackUiState> = _state.asStateFlow()
 
@@ -50,9 +53,6 @@ class RadioPlayerController(
     private var shouldResumeOnNetworkBack = false
 
     private var sleepJob: Job? = null
-
-    private val connectivityManager =
-        context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
@@ -147,26 +147,28 @@ class RadioPlayerController(
     }
 
     fun connect() {
-        runCatching { connectivityManager.registerDefaultNetworkCallback(networkCallback) }
+        runCatching { connectivityManager?.registerDefaultNetworkCallback(networkCallback) }
 
-        val token = SessionToken(context, ComponentName(context, RadioPlaybackService::class.java))
-        val future = MediaController.Builder(context, token).buildAsync()
-        controllerFuture = future
-        future.addListener({
-            val mc = runCatching { future.get() }.getOrNull() ?: return@addListener
-            controller = mc
-            mc.addListener(playerListener)
-            _state.update {
-                it.copy(
-                    isPlaying = mc.isPlaying,
-                    isBuffering = mc.playbackState == Player.STATE_BUFFERING
-                )
-            }
-            pendingStation?.let {
-                pendingStation = null
-                playStation(it)
-            }
-        }, ContextCompat.getMainExecutor(context))
+        runCatching {
+            val token = SessionToken(context, ComponentName(context, RadioPlaybackService::class.java))
+            val future = MediaController.Builder(context, token).buildAsync()
+            controllerFuture = future
+            future.addListener({
+                val mc = runCatching { future.get() }.getOrNull() ?: return@addListener
+                controller = mc
+                mc.addListener(playerListener)
+                _state.update {
+                    it.copy(
+                        isPlaying = mc.isPlaying,
+                        isBuffering = mc.playbackState == Player.STATE_BUFFERING
+                    )
+                }
+                pendingStation?.let {
+                    pendingStation = null
+                    playStation(it)
+                }
+            }, ContextCompat.getMainExecutor(context))
+        }
     }
 
     fun playStation(station: RadioStation, isRetry: Boolean = false) {
@@ -279,17 +281,20 @@ class RadioPlayerController(
     }
 
     private fun checkNetworkNow(): Boolean {
-        val network = connectivityManager.activeNetwork ?: return false
-        val caps = connectivityManager.getNetworkCapabilities(network) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        return runCatching {
+            val cm = connectivityManager ?: return true
+            val network = cm.activeNetwork ?: return false
+            val caps = cm.getNetworkCapabilities(network) ?: return false
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        }.getOrDefault(true)
     }
 
     fun release() {
         reconnectJob?.cancel()
         sleepJob?.cancel()
-        runCatching { connectivityManager.unregisterNetworkCallback(networkCallback) }
-        controller?.removeListener(playerListener)
-        controllerFuture?.let { MediaController.releaseFuture(it) }
+        runCatching { connectivityManager?.unregisterNetworkCallback(networkCallback) }
+        runCatching { controller?.removeListener(playerListener) }
+        runCatching { controllerFuture?.let { MediaController.releaseFuture(it) } }
         controller = null
         controllerFuture = null
     }

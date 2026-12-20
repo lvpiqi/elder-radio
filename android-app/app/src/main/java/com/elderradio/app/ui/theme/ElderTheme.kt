@@ -1,5 +1,8 @@
 package com.elderradio.app.ui.theme
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -80,11 +83,30 @@ fun ElderRadioTheme(
 ) {
     val palette = if (darkTheme) DarkElderPalette else LightElderPalette
     val scale = if (extraLargeFont) 1.15f else 1.0f
-    CompositionLocalProvider(
-        LocalElderPalette provides palette,
-        LocalFontScale provides scale,
-        content = content
-    )
+    val m3Scheme = if (darkTheme) {
+        darkColorScheme(
+            primary = palette.accent,
+            background = palette.bg,
+            surface = palette.surface,
+            onBackground = palette.text,
+            onSurface = palette.text
+        )
+    } else {
+        lightColorScheme(
+            primary = palette.accent,
+            background = palette.bg,
+            surface = palette.surface,
+            onBackground = palette.text,
+            onSurface = palette.text
+        )
+    }
+    MaterialTheme(colorScheme = m3Scheme) {
+        CompositionLocalProvider(
+            LocalElderPalette provides palette,
+            LocalFontScale provides scale,
+            content = content
+        )
+    }
 }
 
 @Composable

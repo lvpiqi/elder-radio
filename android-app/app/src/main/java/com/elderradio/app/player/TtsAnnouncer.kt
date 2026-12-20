@@ -14,11 +14,15 @@ class TtsAnnouncer(context: Context) {
     private var ready = false
 
     init {
-        tts = TextToSpeech(context.applicationContext) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                val res = tts?.setLanguage(Locale.CHINA)
-                ready = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
-                tts?.setSpeechRate(0.92f)
+        runCatching {
+            tts = TextToSpeech(context.applicationContext) { status ->
+                runCatching {
+                    if (status == TextToSpeech.SUCCESS) {
+                        val res = tts?.setLanguage(Locale.CHINA)
+                        ready = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
+                        tts?.setSpeechRate(0.92f)
+                    }
+                }
             }
         }
     }

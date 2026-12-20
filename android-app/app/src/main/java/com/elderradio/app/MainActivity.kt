@@ -84,13 +84,15 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         viewModel.refreshSystemVolume()
-        val filter = IntentFilter("android.media.VOLUME_CHANGED_ACTION")
-        ContextCompat.registerReceiver(
-            this,
-            volumeReceiver,
-            filter,
-            ContextCompat.RECEIVER_EXPORTED
-        )
+        runCatching {
+            val filter = IntentFilter("android.media.VOLUME_CHANGED_ACTION")
+            ContextCompat.registerReceiver(
+                this,
+                volumeReceiver,
+                filter,
+                ContextCompat.RECEIVER_EXPORTED
+            )
+        }
     }
 
     override fun onStop() {

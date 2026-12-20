@@ -55,7 +55,7 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     private val updateManager = RemoteUpdateManager(repository)
     private val playerController = RadioPlayerController(appContext, viewModelScope)
     private val ttsAnnouncer = TtsAnnouncer(appContext)
-    private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
 
     private val _uiState = MutableStateFlow(RadioHomeUiState(volumePercent = readSystemVolumePercent()))
     val uiState: StateFlow<RadioHomeUiState> = _uiState.asStateFlow()
@@ -334,12 +334,15 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun adjustVolume(deltaStep: Int) {
-        val maxVol = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
-        val curVol = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
-        val stepSize = (maxVol / 10).coerceAtLeast(1)
-        val target = (curVol + deltaStep * stepSize).coerceIn(0, maxVol)
-        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0)
-        refreshSystemVolume()
+        runCatching {
+            val am = audioManager ?: return
+            val maxVol = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+            val curVol = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+            val stepSize = (maxVol / 10).coerceAtLeast(1)
+            val target = (curVol + deltaStep * stepSize).coerceIn(0, maxVol)
+            am.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0)
+            refreshSystemVolume()
+        }
     }
 
     fun refreshSystemVolume() {
@@ -347,9 +350,12 @@ class RadioViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun readSystemVolumePercent(): Int {
-        val maxVol = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
-        val curVol = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
-        return ((curVol * 100f) / maxVol).toInt().coerceIn(0, 100)
+        return runCatching {
+            val am = audioManager ?: return 70
+            val maxVol = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+            val curVol = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+            ((curVol * 100f) / maxVol).toInt().coerceIn(0, 100)
+        }.getOrDefault(70)
     }
 
     fun setExtraLargeFont(enabled: Boolean) {

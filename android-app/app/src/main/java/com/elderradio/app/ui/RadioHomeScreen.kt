@@ -267,7 +267,7 @@ fun RadioHomeScreen(
 
                 items(
                     items = state.nationalStations,
-                    key = { "nat_${it.id}" }
+                    key = { "nat_${it.id}_${it.streamUrl.hashCode()}" }
                 ) { station ->
                     StationBigCard(
                         station = station,

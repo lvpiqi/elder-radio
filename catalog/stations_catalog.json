@@ -1,10 +1,10 @@
 {
   "catalogVersion": 20261220,
   "updatedAt": "2026-12-20",
-  "latestAppVersionCode": 1,
-  "latestAppVersionName": "1.0.0",
-  "releaseNotes": "内置全国 28 省市及山东全套（济南新闻、山东综合/交通/文艺等）共 227 个实测电台，支持省市区三级定位与在线热更新。",
-  "apkDownloadUrl": "",
+  "latestAppVersionCode": 2,
+  "latestAppVersionName": "1.0.1",
+  "releaseNotes": "修复启动初始化空指针闪退问题，全面加固国产安卓机兼容性；内置全国 28 省市及山东全套（济南新闻、山东综合/交通/文艺等）共 227 个实测电台。",
+  "apkDownloadUrl": "https://github.com/lvpiqi/elder-radio/releases/download/v1.0.1/ElderRadio-v1.0.1.apk",
   "stations": [
     {
       "id": "st_001",
