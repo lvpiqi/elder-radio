@@ -20,6 +20,18 @@ android {
         }
     }
 
+    signingConfigs {
+        create("releaseLocal") {
+            val ksPath = System.getenv("ELDER_RADIO_KEYSTORE")
+            if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("ELDER_RADIO_STORE_PWD") ?: "elderradio2026"
+                keyAlias = System.getenv("ELDER_RADIO_KEY_ALIAS") ?: "elderradio"
+                keyPassword = System.getenv("ELDER_RADIO_KEY_PWD") ?: "elderradio2026"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -28,8 +40,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // 使用调试签名方便直接安装测试；正式上架时可替换为正式 keystore
-            signingConfig = signingConfigs.getByName("debug")
+            val ksPath = System.getenv("ELDER_RADIO_KEYSTORE")
+            signingConfig = if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
+                signingConfigs.getByName("releaseLocal")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
         debug {
             isMinifyEnabled = false
