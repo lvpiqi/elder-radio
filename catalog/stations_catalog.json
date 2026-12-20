@@ -1,0 +1,2053 @@
+{
+  "catalogVersion": 20261220,
+  "updatedAt": "2026-12-20",
+  "latestAppVersionCode": 1,
+  "latestAppVersionName": "1.0.0",
+  "releaseNotes": "内置全国 28 省市及山东全套（济南新闻、山东综合/交通/文艺等）共 227 个实测电台，支持省市区三级定位与在线热更新。",
+  "apkDownloadUrl": "",
+  "stations": [
+    {
+      "id": "st_001",
+      "name": "上海东广新闻资讯广播",
+      "province": "上海",
+      "city": "上海",
+      "freq": "上海广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/275/64k.mp3"
+    },
+    {
+      "id": "st_002",
+      "name": "上海浦东FM106.5东上海之声",
+      "province": "上海",
+      "city": "上海",
+      "freq": "FM106.5",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/21355/64k.mp3"
+    },
+    {
+      "id": "st_003",
+      "name": "Shanghai FM 101 上海动感101",
+      "province": "上海",
+      "city": "上海",
+      "freq": "FM 101",
+      "desc": "上海广播电台",
+      "streamUrl": "https://lhttp.qingting.fm/live/274/64k.mp3"
+    },
+    {
+      "id": "st_004",
+      "name": "上海经典音乐广播",
+      "province": "上海",
+      "city": "上海",
+      "freq": "上海广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/267/64k.mp3"
+    },
+    {
+      "id": "st_005",
+      "name": "第一财经电视伴音",
+      "province": "上海",
+      "city": "上海",
+      "freq": "上海广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "http://a1live.livecdn.yicai.com/live/radio_tv.m3u8"
+    },
+    {
+      "id": "st_006",
+      "name": "上海经典音乐广播 FM94.7",
+      "province": "上海",
+      "city": "上海",
+      "freq": "FM94.7",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/267/64k.mp3"
+    },
+    {
+      "id": "st_007",
+      "name": "第一财经（一财官网线路）",
+      "province": "上海",
+      "city": "上海",
+      "freq": "上海广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "https://a1live.livecdn.yicai.com/live/yicai_radio.m3u8"
+    },
+    {
+      "id": "st_008",
+      "name": "上海戏剧曲艺广播",
+      "province": "上海",
+      "city": "上海",
+      "freq": "上海广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://lhttp.qingting.fm/live/269/64k.mp3"
+    },
+    {
+      "id": "st_009",
+      "name": "云南新闻广播",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1926/64k.mp3"
+    },
+    {
+      "id": "st_010",
+      "name": "云南交通之声",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://gbw.ynradio.cn/radio/jtgb.stream/playlist.m3u8"
+    },
+    {
+      "id": "st_011",
+      "name": "云南交通之声（HLS）",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1928.m3u8"
+    },
+    {
+      "id": "st_012",
+      "name": "云南新闻广播（HLS）",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1926/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_013",
+      "name": "昆明老年广播（HLS）",
+      "province": "云南",
+      "city": "昆明",
+      "freq": "昆明广播",
+      "desc": "生活养生 · 暖心陪伴",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1937.m3u8"
+    },
+    {
+      "id": "st_014",
+      "name": "云南民族广播",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "云南广播电台",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1933/64k.mp3"
+    },
+    {
+      "id": "st_015",
+      "name": "云南经济广播",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1927/64k.mp3"
+    },
+    {
+      "id": "st_016",
+      "name": "云南国际广播 Yunnan International Radio",
+      "province": "云南",
+      "city": "云南",
+      "freq": "云南广播",
+      "desc": "云南广播电台",
+      "streamUrl": "https://gbw.ynradio.cn/radio/gjgb.stream/playlist.m3u8"
+    },
+    {
+      "id": "st_017",
+      "name": "北京新闻广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/339/64k.mp3"
+    },
+    {
+      "id": "st_018",
+      "name": "BRTV北京文艺广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://brtv-radiolive.rbc.cn/alive/fm876.m3u8"
+    },
+    {
+      "id": "st_019",
+      "name": "BRTV北京新闻广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://brtv-radiolive.rbc.cn/alive/fm945.m3u8"
+    },
+    {
+      "id": "st_020",
+      "name": "BRTV北京交通广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8"
+    },
+    {
+      "id": "st_021",
+      "name": "北京音乐广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qtfm.cn/live/332/64k.mp3"
+    },
+    {
+      "id": "st_022",
+      "name": "北京古典音乐广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://stream.zeno.fm/qa9punk6ynhvv"
+    },
+    {
+      "id": "st_023",
+      "name": "BRTV北京音乐广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://brtv-radiolive.rbc.cn/alive/fm974.m3u8"
+    },
+    {
+      "id": "st_024",
+      "name": "BRTV北京城市广播",
+      "province": "北京",
+      "city": "北京",
+      "freq": "北京广播",
+      "desc": "北京广播电台",
+      "streamUrl": "https://brtv-radiolive.rbc.cn/alive/fm1073.m3u8"
+    },
+    {
+      "id": "st_025",
+      "name": "MY FM全国音乐频道——FM106.3 长春少儿与老年生活广播",
+      "province": "吉林",
+      "city": "长春",
+      "freq": "FM106.3",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/4984/64k.mp3"
+    },
+    {
+      "id": "st_026",
+      "name": "吉林新闻综合广播",
+      "province": "吉林",
+      "city": "吉林",
+      "freq": "吉林广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://live-jlr.jlntv.cn//live/am738.m3u8"
+    },
+    {
+      "id": "st_027",
+      "name": "吉林经济广播 老年频率",
+      "province": "吉林",
+      "city": "吉林",
+      "freq": "吉林广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "https://live-jlr.jlntv.cn/live/fm953.m3u8"
+    },
+    {
+      "id": "st_028",
+      "name": "吉林交通广播",
+      "province": "吉林",
+      "city": "吉林",
+      "freq": "吉林广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://live-jlr.jlntv.cn/live/fm1038.m3u8"
+    },
+    {
+      "id": "st_029",
+      "name": "长春交通之声（HLS）",
+      "province": "吉林",
+      "city": "长春",
+      "freq": "长春广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4967/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_030",
+      "name": "长春经济广播U FM88.0",
+      "province": "吉林",
+      "city": "长春",
+      "freq": "FM88.0",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/4850/64k.mp3"
+    },
+    {
+      "id": "st_031",
+      "name": "吉林市音乐广播",
+      "province": "吉林",
+      "city": "吉林",
+      "freq": "吉林广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20211679/64k.mp3"
+    },
+    {
+      "id": "st_032",
+      "name": "吉林市广播电视台经济广播",
+      "province": "吉林",
+      "city": "吉林",
+      "freq": "吉林广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/1823/64k.mp3"
+    },
+    {
+      "id": "st_033",
+      "name": "四川新闻广播",
+      "province": "四川",
+      "city": "四川",
+      "freq": "四川广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/4906/64k.mp3"
+    },
+    {
+      "id": "st_034",
+      "name": "四川交通广播",
+      "province": "四川",
+      "city": "四川",
+      "freq": "四川广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/4886/64k.mp3"
+    },
+    {
+      "id": "st_035",
+      "name": "成都交通文艺广播（HLS）",
+      "province": "四川",
+      "city": "成都",
+      "freq": "成都广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4891.m3u8"
+    },
+    {
+      "id": "st_036",
+      "name": "四川交通广播（HLS）",
+      "province": "四川",
+      "city": "四川",
+      "freq": "四川广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4886/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_037",
+      "name": "四川音乐广播",
+      "province": "四川",
+      "city": "四川",
+      "freq": "四川广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1110/64k.mp3"
+    },
+    {
+      "id": "st_038",
+      "name": "成都潮台",
+      "province": "四川",
+      "city": "成都",
+      "freq": "成都广播",
+      "desc": "四川广播电台",
+      "streamUrl": "https://live.ximalaya.com/radio-first-page-app/live/2781/64.m3u8"
+    },
+    {
+      "id": "st_039",
+      "name": "Sichuan News 四川综合广播FM98.1",
+      "province": "四川",
+      "city": "四川",
+      "freq": "FM98.1",
+      "desc": "四川广播电台",
+      "streamUrl": "https://lhttp.qingting.fm/live/4906/64k.mp3"
+    },
+    {
+      "id": "st_040",
+      "name": "成都文化休闲广播",
+      "province": "四川",
+      "city": "成都",
+      "freq": "成都广播",
+      "desc": "四川广播电台",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/4892/64k.mp3"
+    },
+    {
+      "id": "st_041",
+      "name": "天津卫视伴音",
+      "province": "天津",
+      "city": "天津",
+      "freq": "天津广播",
+      "desc": "电视伴音 · 清晰稳定",
+      "streamUrl": "https://piccpndali.v.myalicdn.com/audio/tianjin_2.m3u8"
+    },
+    {
+      "id": "st_042",
+      "name": "安徽小说评书广播",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1951/64k.mp3"
+    },
+    {
+      "id": "st_043",
+      "name": "合肥故事广播",
+      "province": "安徽",
+      "city": "合肥",
+      "freq": "合肥广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "http://lhttp.qingting.fm/live/1961/64k.mp3"
+    },
+    {
+      "id": "st_044",
+      "name": "安徽交通广播",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1949/64k.mp3"
+    },
+    {
+      "id": "st_045",
+      "name": "安徽戏曲广播",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "经典戏曲 · 名家名段",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1952/64k.mp3"
+    },
+    {
+      "id": "st_046",
+      "name": "安徽戏曲广播 高清",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "经典戏曲 · 名家名段",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wxahxqgb/playlist.m3u8?wsSession=c650605f64c6488d38b66982-174830342984889&wsIPSercert=cd39a342afce39d82188ebae3a31d1b8"
+    },
+    {
+      "id": "st_047",
+      "name": "安徽老年广播",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "生活养生 · 暖心陪伴",
+      "streamUrl": "http://ls.qingting.fm/live/1951.m3u8"
+    },
+    {
+      "id": "st_048",
+      "name": "安徽交通广播 高清",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wxahjtgb/playlist.m3u8?wsSession=d966c1f28016a758d88ba0c2-174830326162340&wsIPSercert=cd39a342afce39d82188ebae3a31d1b8"
+    },
+    {
+      "id": "st_049",
+      "name": "安徽老年广播 高清",
+      "province": "安徽",
+      "city": "安徽",
+      "freq": "安徽广播",
+      "desc": "生活养生 · 暖心陪伴",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wxahxspsgb/playlist.m3u8?wsSession=c650605f64c6488d38b66982-174830349218686&wsIPSercert=cd39a342afce39d82188ebae3a31d1b8"
+    },
+    {
+      "id": "st_058",
+      "name": "大同新闻综合广播",
+      "province": "山西",
+      "city": "大同",
+      "freq": "大同广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/20211690/64k.mp3"
+    },
+    {
+      "id": "st_059",
+      "name": "山西故事广播",
+      "province": "山西",
+      "city": "山西",
+      "freq": "山西广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/5022511/64k.mp3"
+    },
+    {
+      "id": "st_060",
+      "name": "山西文艺广播",
+      "province": "山西",
+      "city": "山西",
+      "freq": "山西广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/20485/64k.mp3"
+    },
+    {
+      "id": "st_061",
+      "name": "太原综合广播",
+      "province": "山西",
+      "city": "太原",
+      "freq": "太原广播",
+      "desc": "山西广播电台",
+      "streamUrl": "http://live.xmcdn.com/live/888/64.m3u8"
+    },
+    {
+      "id": "st_062",
+      "name": "太原经济广播",
+      "province": "山西",
+      "city": "太原",
+      "freq": "太原广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/4018/64k.mp3"
+    },
+    {
+      "id": "st_063",
+      "name": "山西农村广播",
+      "province": "山西",
+      "city": "山西",
+      "freq": "山西广播",
+      "desc": "山西广播电台",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/1186/64k.mp3"
+    },
+    {
+      "id": "st_064",
+      "name": "山西农村广播（HLS）",
+      "province": "山西",
+      "city": "山西",
+      "freq": "山西广播",
+      "desc": "山西广播电台",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1186.m3u8"
+    },
+    {
+      "id": "st_065",
+      "name": "山西综合广播（HLS）",
+      "province": "山西",
+      "city": "山西",
+      "freq": "山西广播",
+      "desc": "山西广播电台",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20491/64k.m3u8"
+    },
+    {
+      "id": "st_066",
+      "name": "广东交通之声",
+      "province": "广东",
+      "city": "广东",
+      "freq": "广东广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1262/64k.mp3"
+    },
+    {
+      "id": "st_067",
+      "name": "广东珠江之声",
+      "province": "广东",
+      "city": "广东",
+      "freq": "广东广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://ls.qingting.fm/live/470.m3u8"
+    },
+    {
+      "id": "st_068",
+      "name": "MY FM全国音乐频道·广州",
+      "province": "广东",
+      "city": "广州",
+      "freq": "广州广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/20194/64k.mp3"
+    },
+    {
+      "id": "st_069",
+      "name": "深圳生活广播",
+      "province": "广东",
+      "city": "深圳",
+      "freq": "深圳广播",
+      "desc": "生活养生 · 暖心陪伴",
+      "streamUrl": "http://lhttp.qingting.fm/live/1273/64k.mp3"
+    },
+    {
+      "id": "st_070",
+      "name": "佛山南海广播",
+      "province": "广东",
+      "city": "佛山",
+      "freq": "佛山广播",
+      "desc": "广东广播电台",
+      "streamUrl": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_42_audio.m3u8"
+    },
+    {
+      "id": "st_071",
+      "name": "广州青少年广播",
+      "province": "广东",
+      "city": "广州",
+      "freq": "广州广播",
+      "desc": "广东广播电台",
+      "streamUrl": "http://live.xmcdn.com/live/259/64.m3u8"
+    },
+    {
+      "id": "st_072",
+      "name": "深圳龙岗星光991",
+      "province": "广东",
+      "city": "深圳",
+      "freq": "深圳广播",
+      "desc": "广东广播电台",
+      "streamUrl": "https://lhttp.qingting.fm/live/20160/64k.mp3"
+    },
+    {
+      "id": "st_073",
+      "name": "珠海先锋951·综合广播",
+      "province": "广东",
+      "city": "珠海",
+      "freq": "珠海广播",
+      "desc": "广东广播电台",
+      "streamUrl": "http://lhttp.qingting.fm/live/1274/64k.mp3"
+    },
+    {
+      "id": "st_074",
+      "name": "广西交通广播",
+      "province": "广西",
+      "city": "广西",
+      "freq": "广西广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://stream.bbrtv.com:10443/hls/scGbVLJGR/scGbVLJGR_live.m3u8"
+    },
+    {
+      "id": "st_075",
+      "name": "南宁故事广播",
+      "province": "广西",
+      "city": "南宁",
+      "freq": "南宁广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://hls.nntv.cn/nnradio/895_24.m3u8"
+    },
+    {
+      "id": "st_076",
+      "name": "南宁交通音乐广播（HLS）",
+      "province": "广西",
+      "city": "南宁",
+      "freq": "南宁广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20767/64k.m3u8"
+    },
+    {
+      "id": "st_077",
+      "name": "广西综合广播",
+      "province": "广西",
+      "city": "广西",
+      "freq": "广西广播",
+      "desc": "广西广播电台",
+      "streamUrl": "https://stream.bbrtv.com:10443/hls/sIoyCf1Gg/sIoyCf1Gg_live.m3u8"
+    },
+    {
+      "id": "st_078",
+      "name": "南宁综合广播",
+      "province": "广西",
+      "city": "南宁",
+      "freq": "南宁广播",
+      "desc": "广西广播电台",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20358/64k.mp3"
+    },
+    {
+      "id": "st_079",
+      "name": "南宁综合广播（HLS）",
+      "province": "广西",
+      "city": "南宁",
+      "freq": "南宁广播",
+      "desc": "广西广播电台",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20358/64k.m3u8"
+    },
+    {
+      "id": "st_080",
+      "name": "江苏新闻广播",
+      "province": "江苏",
+      "city": "江苏",
+      "freq": "江苏广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8?"
+    },
+    {
+      "id": "st_081",
+      "name": "江苏故事广播",
+      "province": "江苏",
+      "city": "江苏",
+      "freq": "江苏广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "http://lzlive.vojs.cn/rWjyus9/92/live.m3u8?"
+    },
+    {
+      "id": "st_082",
+      "name": "江苏交通广播网",
+      "province": "江苏",
+      "city": "江苏",
+      "freq": "江苏广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://lzlive.vojs.cn/4TaHTeL/92/live.m3u8?"
+    },
+    {
+      "id": "st_083",
+      "name": "苏州新闻广播",
+      "province": "江苏",
+      "city": "苏州",
+      "freq": "苏州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/2808/64k.mp3"
+    },
+    {
+      "id": "st_084",
+      "name": "苏州戏曲广播",
+      "province": "江苏",
+      "city": "苏州",
+      "freq": "苏州广播",
+      "desc": "经典戏曲 · 名家名段",
+      "streamUrl": "http://lhttp.qingting.fm/live/20211622/64k.mp3"
+    },
+    {
+      "id": "st_085",
+      "name": "江苏文艺广播",
+      "province": "江苏",
+      "city": "江苏",
+      "freq": "江苏广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lzlive.vojs.cn/pL6NkZo/92/live.m3u8?"
+    },
+    {
+      "id": "st_086",
+      "name": "江苏金陵之声",
+      "province": "江苏",
+      "city": "江苏",
+      "freq": "江苏广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lzlive.vojs.cn/Hd2hIgM/92/live.m3u8?"
+    },
+    {
+      "id": "st_087",
+      "name": "苏州交通经济广播",
+      "province": "江苏",
+      "city": "苏州",
+      "freq": "苏州广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://lhttp.qingting.fm/live/2806/64k.mp3"
+    },
+    {
+      "id": "st_088",
+      "name": "江西广播电视台新闻广播",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/1809/64k.mp3"
+    },
+    {
+      "id": "st_089",
+      "name": "南昌交通音乐广播",
+      "province": "江西",
+      "city": "南昌",
+      "freq": "南昌广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1804/64k.mp3"
+    },
+    {
+      "id": "st_090",
+      "name": "江西广播电视台文艺音乐广播",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/1802/64k.mp3"
+    },
+    {
+      "id": "st_091",
+      "name": "江西信息交通广播",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://live.ximalaya.com/radio-first-page-app/live/609/64.m3u8"
+    },
+    {
+      "id": "st_092",
+      "name": "江西文艺音乐广播",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1034.m3u8"
+    },
+    {
+      "id": "st_093",
+      "name": "江西故事广播（HLS）",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20500092/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_094",
+      "name": "江西信息交通广播（HLS）",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1811/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_095",
+      "name": "江西文艺音乐广播（HLS）",
+      "province": "江西",
+      "city": "江西",
+      "freq": "江西广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1802/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_096",
+      "name": "河北交通广播",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://radio.pull.hebtv.com/live/hebjt.m3u8"
+    },
+    {
+      "id": "st_097",
+      "name": "河北经济广播（故事广播）",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://radio.pull.hebtv.com/live/hebjj.m3u8"
+    },
+    {
+      "id": "st_098",
+      "name": "沧州长书文艺广播",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qingting.fm/live/5021902/64k.mp3"
+    },
+    {
+      "id": "st_099",
+      "name": "河北文艺广播",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://radio.pull.hebtv.com/live/hebwy.m3u8"
+    },
+    {
+      "id": "st_100",
+      "name": "廊坊交通长书广播",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://lhttp.qingting.fm/live/3948/64k.mp3"
+    },
+    {
+      "id": "st_101",
+      "name": "衡水交通评书广播（HLS）",
+      "province": "河北",
+      "city": "衡水",
+      "freq": "衡水广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/5021940/64k.m3u8"
+    },
+    {
+      "id": "st_102",
+      "name": "高阳县怀旧金曲964",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/5021555/64k.mp3?"
+    },
+    {
+      "id": "st_103",
+      "name": "河北音乐广播",
+      "province": "河北",
+      "city": "河北",
+      "freq": "河北广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://radio.pull.hebtv.com/live/hebyy.m3u8"
+    },
+    {
+      "id": "st_104",
+      "name": "河南戏曲广播",
+      "province": "河南",
+      "city": "河南",
+      "freq": "河南广播",
+      "desc": "经典戏曲 · 名家名段",
+      "streamUrl": "https://stream.hndt.com/live/yule/playlist.m3u8"
+    },
+    {
+      "id": "st_105",
+      "name": "郑州人民广播电台 新闻广播",
+      "province": "河南",
+      "city": "郑州",
+      "freq": "郑州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/1220/64k.mp3"
+    },
+    {
+      "id": "st_106",
+      "name": "河南交通广播",
+      "province": "河南",
+      "city": "河南",
+      "freq": "河南广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://stream.hndt.com/live/jiaotong/playlist.m3u8"
+    },
+    {
+      "id": "st_107",
+      "name": "河南新闻广播",
+      "province": "河南",
+      "city": "河南",
+      "freq": "河南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://stream.hndt.com/live/xinwen/playlist.m3u8"
+    },
+    {
+      "id": "st_108",
+      "name": "郑州人民广播电台 交通广播",
+      "province": "河南",
+      "city": "郑州",
+      "freq": "郑州广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://lhttp.qingting.fm/live/1211/64k.mp3"
+    },
+    {
+      "id": "st_109",
+      "name": "郑州交通广播（HLS）",
+      "province": "河南",
+      "city": "郑州",
+      "freq": "郑州广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1211/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_110",
+      "name": "郑州新闻综合广播（HLS）",
+      "province": "河南",
+      "city": "郑州",
+      "freq": "郑州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1220/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_111",
+      "name": "河南网络经典FM",
+      "province": "河南",
+      "city": "河南",
+      "freq": "河南广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://stream3.hndt.com/now/C5NvUpwy/playlist.m3u8"
+    },
+    {
+      "id": "st_112",
+      "name": "浙江城市之声",
+      "province": "浙江",
+      "city": "浙江",
+      "freq": "浙江广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://ali-m-l.cztv.com/channels/lantian/fm107/128k.m3u8"
+    },
+    {
+      "id": "st_113",
+      "name": "浙江新闻频道",
+      "province": "浙江",
+      "city": "浙江",
+      "freq": "浙江广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://ali-vl.cztv.com/channels/lantian/channel007/360p.m3u8"
+    },
+    {
+      "id": "st_114",
+      "name": "浙江旅游之声",
+      "province": "浙江",
+      "city": "浙江",
+      "freq": "浙江广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://ali-m-l.cztv.com/channels/lantian/fm1045/128k.m3u8"
+    },
+    {
+      "id": "st_115",
+      "name": "杭州华语之声网络广播",
+      "province": "浙江",
+      "city": "杭州",
+      "freq": "杭州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20505/64k.mp3"
+    },
+    {
+      "id": "st_116",
+      "name": "杭州市广播电视台西湖之声",
+      "province": "浙江",
+      "city": "杭州",
+      "freq": "杭州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1163/64k.mp3"
+    },
+    {
+      "id": "st_117",
+      "name": "浙江之声中波",
+      "province": "浙江",
+      "city": "浙江",
+      "freq": "浙江广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wxzjzs/playlist.m3u8?wsSession=1c983a4091d3a5f8a963629b-174704991695690&wsIPSercert=cfb15583bad3e1e7c083a9a0d492bf48"
+    },
+    {
+      "id": "st_118",
+      "name": "浙江交通之声",
+      "province": "浙江",
+      "city": "浙江",
+      "freq": "浙江广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://ali-m-l.cztv.com/channels/lantian/fm93/128k.m3u8"
+    },
+    {
+      "id": "st_119",
+      "name": "浙江之声",
+      "province": "浙江",
+      "city": "浙江",
+      "freq": "浙江广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://ali-m-l.cztv.com/channels/lantian/fm88/128k.m3u8"
+    },
+    {
+      "id": "st_120",
+      "name": "海南民生广播",
+      "province": "海南",
+      "city": "海南",
+      "freq": "海南广播",
+      "desc": "海南广播电台",
+      "streamUrl": "http://lhttp.qingting.fm/live/21243/64k.mp3"
+    },
+    {
+      "id": "st_121",
+      "name": "湖北之声（调频版）",
+      "province": "湖北",
+      "city": "湖北",
+      "freq": "湖北广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qingting.fm/live/1303/64k.mp3"
+    },
+    {
+      "id": "st_122",
+      "name": "武汉交通广播·武汉市应急广播电台",
+      "province": "湖北",
+      "city": "武汉",
+      "freq": "武汉广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://ls.qingting.fm/live/4665.m3u8"
+    },
+    {
+      "id": "st_123",
+      "name": "武汉经典音乐广播·岁月悠长，听见好时光",
+      "province": "湖北",
+      "city": "武汉",
+      "freq": "武汉广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://ls.qingting.fm/live/1297.m3u8"
+    },
+    {
+      "id": "st_124",
+      "name": "襄阳综合广播",
+      "province": "湖北",
+      "city": "襄阳",
+      "freq": "襄阳广播",
+      "desc": "湖北广播电台",
+      "streamUrl": "http://ls.qingting.fm/live/1307.m3u8"
+    },
+    {
+      "id": "st_125",
+      "name": "湖北卫视伴音",
+      "province": "湖北",
+      "city": "湖北",
+      "freq": "湖北广播",
+      "desc": "电视伴音 · 清晰稳定",
+      "streamUrl": "https://piccpndali.v.myalicdn.com/audio/hubei_2.m3u8"
+    },
+    {
+      "id": "st_126",
+      "name": "湖南金鹰之声",
+      "province": "湖南",
+      "city": "湖南",
+      "freq": "湖南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://a.live.hnradio.com/jypd/radio120k_jypd.m3u8?auth_key=1588751199-0-0-e412c6c15ca2bf1ad6f0833c2bd73bb2"
+    },
+    {
+      "id": "st_127",
+      "name": "湖南音乐之声",
+      "province": "湖南",
+      "city": "湖南",
+      "freq": "湖南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://a.live.hnradio.com/yypd/radio120k_yypd.m3u8?auth_key=1588751172-0-0-d97b858279c1c86650172b9913ea4af2"
+    },
+    {
+      "id": "st_128",
+      "name": "湖南交通广播",
+      "province": "湖南",
+      "city": "湖南",
+      "freq": "湖南广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://a.live.hnradio.com/jtpd/radio120k_jtpd.m3u8?auth_key=1588751155-0-0-301d7e28868eff70a72edf5e4569b546"
+    },
+    {
+      "id": "st_129",
+      "name": "湖南潇湘之声",
+      "province": "湖南",
+      "city": "湖南",
+      "freq": "湖南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://a.live.hnradio.com/zxpd/radio120k_zxpd.m3u8?auth_key=1588751208-0-0-3440555a157a45fdcbdb7840504278c5"
+    },
+    {
+      "id": "st_130",
+      "name": "长沙城市之声",
+      "province": "湖南",
+      "city": "长沙",
+      "freq": "长沙广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/4237/64k.mp3"
+    },
+    {
+      "id": "st_131",
+      "name": "湖南音乐之声广播 芒果音乐台（HLS）",
+      "province": "湖南",
+      "city": "湖南",
+      "freq": "湖南广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4979.m3u8"
+    },
+    {
+      "id": "st_132",
+      "name": "长沙新闻广播（HLS）",
+      "province": "湖南",
+      "city": "长沙",
+      "freq": "长沙广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4877/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_133",
+      "name": "长沙品味音乐广播",
+      "province": "湖南",
+      "city": "长沙",
+      "freq": "长沙广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/4930/64k.mp3"
+    },
+    {
+      "id": "st_134",
+      "name": "兰州交通音乐广播",
+      "province": "甘肃",
+      "city": "兰州",
+      "freq": "兰州广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://liveplus.lzr.com.cn/aac_jtyy/HD/live.m3u8"
+    },
+    {
+      "id": "st_135",
+      "name": "兰州生活文艺广播",
+      "province": "甘肃",
+      "city": "兰州",
+      "freq": "兰州广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://liveplus.lzr.com.cn/aac_shwy/HD/live.m3u8"
+    },
+    {
+      "id": "st_136",
+      "name": "甘肃新闻综合广播",
+      "province": "甘肃",
+      "city": "甘肃",
+      "freq": "甘肃广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://rscdn.ajmide.com/r_1249/nglive_1249.m3u8"
+    },
+    {
+      "id": "st_137",
+      "name": "甘肃交通广播",
+      "province": "甘肃",
+      "city": "甘肃",
+      "freq": "甘肃广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://rscdn.ajmide.com/r_1224/nglive_1224.m3u8"
+    },
+    {
+      "id": "st_138",
+      "name": "甘肃交通广播（HLS）",
+      "province": "甘肃",
+      "city": "甘肃",
+      "freq": "甘肃广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/3939.m3u8"
+    },
+    {
+      "id": "st_139",
+      "name": "甘肃人民广播电台农村广播",
+      "province": "甘肃",
+      "city": "甘肃",
+      "freq": "甘肃广播",
+      "desc": "甘肃广播电台",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/3941/64k.mp3"
+    },
+    {
+      "id": "st_140",
+      "name": "兰州综合广播",
+      "province": "甘肃",
+      "city": "兰州",
+      "freq": "兰州广播",
+      "desc": "甘肃广播电台",
+      "streamUrl": "https://liveplus.lzr.com.cn/aac_zhgb/HD/live.m3u8"
+    },
+    {
+      "id": "st_141",
+      "name": "甘肃移动电视",
+      "province": "甘肃",
+      "city": "甘肃",
+      "freq": "甘肃广播",
+      "desc": "甘肃广播电台",
+      "streamUrl": "https://live.gstv.com.cn/live/j6od116.m3u8"
+    },
+    {
+      "id": "st_142",
+      "name": "福州新闻广播",
+      "province": "福建",
+      "city": "福州",
+      "freq": "福州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/5025/64k.mp3"
+    },
+    {
+      "id": "st_143",
+      "name": "泉州新闻综合广播",
+      "province": "福建",
+      "city": "泉州",
+      "freq": "泉州广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qingting.fm/live/15318346/64k.mp3"
+    },
+    {
+      "id": "st_144",
+      "name": "泉州交通广播",
+      "province": "福建",
+      "city": "泉州",
+      "freq": "泉州广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qingting.fm/live/15318189/64k.mp3"
+    },
+    {
+      "id": "st_145",
+      "name": "福建交通广播",
+      "province": "福建",
+      "city": "福建",
+      "freq": "福建广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1733/64k.mp3"
+    },
+    {
+      "id": "st_146",
+      "name": "福建海峡之声",
+      "province": "福建",
+      "city": "福建",
+      "freq": "福建广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/1744/64k.mp3"
+    },
+    {
+      "id": "st_147",
+      "name": "厦门交通旅游广播",
+      "province": "福建",
+      "city": "厦门",
+      "freq": "厦门广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://rscdn.ajmide.com/r_1152/nglive_1152.m3u8"
+    },
+    {
+      "id": "st_148",
+      "name": "福建交通广播（HLS）",
+      "province": "福建",
+      "city": "福建",
+      "freq": "福建广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1733/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_149",
+      "name": "福建经济广播",
+      "province": "福建",
+      "city": "福建",
+      "freq": "福建广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1732/64k.mp3"
+    },
+    {
+      "id": "st_150",
+      "name": "贵州交通广播",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://lhttp.qingting.fm/live/20057/64k.mp3"
+    },
+    {
+      "id": "st_151",
+      "name": "贵州故事广播",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wx32gzgsgb/playlist.m3u8?wsSession=d8b4488aebb72eb396f72a83-174701428079898&wsIPSercert=5bb043949891952939522be8c9bd5410"
+    },
+    {
+      "id": "st_152",
+      "name": "贵州音乐广播",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20067/64k.mp3"
+    },
+    {
+      "id": "st_153",
+      "name": "贵阳综合广播",
+      "province": "贵州",
+      "city": "贵阳",
+      "freq": "贵阳广播",
+      "desc": "贵州广播电台",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1773/64k.mp3"
+    },
+    {
+      "id": "st_154",
+      "name": "贵州经济广播",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "经济生活 · 财经资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20065/64k.mp3"
+    },
+    {
+      "id": "st_155",
+      "name": "贵州综合广播",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "贵州广播电台",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wx32gzwxwzhgb/playlist.m3u8?wsSession=d8b4488aebb72eb396f72a83-174701403997765&wsIPSercert=5bb043949891952939522be8c9bd5410"
+    },
+    {
+      "id": "st_156",
+      "name": "贵州音乐广播（HLS）",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20067/64k.m3u8"
+    },
+    {
+      "id": "st_157",
+      "name": "贵州卫视伴音",
+      "province": "贵州",
+      "city": "贵州",
+      "freq": "贵州广播",
+      "desc": "电视伴音 · 清晰稳定",
+      "streamUrl": "https://piccpndali.v.myalicdn.com/audio/guizhou_2.m3u8"
+    },
+    {
+      "id": "st_158",
+      "name": "辽宁交通广播",
+      "province": "辽宁",
+      "city": "辽宁",
+      "freq": "辽宁广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20025/64k.mp3"
+    },
+    {
+      "id": "st_159",
+      "name": "沈阳新闻广播",
+      "province": "辽宁",
+      "city": "沈阳",
+      "freq": "沈阳广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/20024/64k.mp3"
+    },
+    {
+      "id": "st_160",
+      "name": "FM99.1大连都市之声广播",
+      "province": "辽宁",
+      "city": "大连",
+      "freq": "FM99.1",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1086/64k.mp3"
+    },
+    {
+      "id": "st_161",
+      "name": "FM103.3 AM882 大连新闻综合广播",
+      "province": "辽宁",
+      "city": "大连",
+      "freq": "FM103.3",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://live.xmcdn.com/live/2732/64.m3u8"
+    },
+    {
+      "id": "st_162",
+      "name": "大连都市之声",
+      "province": "辽宁",
+      "city": "大连",
+      "freq": "大连广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://live.ximalaya.com/radio-first-page-app/live/2819/64.m3u8"
+    },
+    {
+      "id": "st_163",
+      "name": "大连交通广播",
+      "province": "辽宁",
+      "city": "大连",
+      "freq": "大连广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/3997/64k.mp3"
+    },
+    {
+      "id": "st_164",
+      "name": "沈阳新闻综合广播",
+      "province": "辽宁",
+      "city": "沈阳",
+      "freq": "沈阳广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://rscdn.ajmide.com/r_1288/nglive_1288.m3u8"
+    },
+    {
+      "id": "st_165",
+      "name": "大连老友之声广播",
+      "province": "辽宁",
+      "city": "大连",
+      "freq": "大连广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://livepull.dlrm.cn/dlrm/0f7ecdf4-629d-458a-ab20-bfdb6618cec3.m3u8?txSecret=f211e4ab812934736a9f6f9f5bc16db120c49ee0a75220fed3db295ea1ca8fa5&txTime=8FAFDD5C"
+    },
+    {
+      "id": "st_166",
+      "name": "重庆交通广播",
+      "province": "重庆",
+      "city": "重庆",
+      "freq": "重庆广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "http://ls.qingting.fm/live/1500.m3u8"
+    },
+    {
+      "id": "st_167",
+      "name": "重庆之声",
+      "province": "重庆",
+      "city": "重庆",
+      "freq": "重庆广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://ls.qingting.fm/live/1498.m3u8"
+    },
+    {
+      "id": "st_168",
+      "name": "重庆音乐广播",
+      "province": "重庆",
+      "city": "重庆",
+      "freq": "重庆广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://ls.qingting.fm/live/647.m3u8"
+    },
+    {
+      "id": "st_169",
+      "name": "重庆私家车广播",
+      "province": "重庆",
+      "city": "重庆",
+      "freq": "重庆广播",
+      "desc": "重庆广播电台",
+      "streamUrl": "http://ls.qingting.fm/live/1502.m3u8"
+    },
+    {
+      "id": "st_170",
+      "name": "西安交通旅游广播",
+      "province": "陕西",
+      "city": "西安",
+      "freq": "西安广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/1611/64k.mp3"
+    },
+    {
+      "id": "st_171",
+      "name": "陕西交通广播（HLS）",
+      "province": "陕西",
+      "city": "陕西",
+      "freq": "陕西广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1601/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_172",
+      "name": "陕西新闻广播（HLS）",
+      "province": "陕西",
+      "city": "陕西",
+      "freq": "陕西广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1600/64k.m3u8?format=aac"
+    },
+    {
+      "id": "st_173",
+      "name": "西安交通旅游广播（HLS）",
+      "province": "陕西",
+      "city": "西安",
+      "freq": "西安广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1611.m3u8"
+    },
+    {
+      "id": "st_174",
+      "name": "陕西音乐广播",
+      "province": "陕西",
+      "city": "陕西",
+      "freq": "陕西广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qtfm.cn/live/4873/64k.mp3"
+    },
+    {
+      "id": "st_175",
+      "name": "陕西青少广播好听1055（经典流行金曲）",
+      "province": "陕西",
+      "city": "陕西",
+      "freq": "陕西广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp.qtfm.cn/live/4885/64k.mp3"
+    },
+    {
+      "id": "st_176",
+      "name": "陕西青少广播",
+      "province": "陕西",
+      "city": "陕西",
+      "freq": "陕西广播",
+      "desc": "陕西广播电台",
+      "streamUrl": "http://live.ximalaya.com/radio-first-page-app/live/870/64.m3u8"
+    },
+    {
+      "id": "st_177",
+      "name": "西安音乐广播",
+      "province": "陕西",
+      "city": "西安",
+      "freq": "西安广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/1612/64k.mp3"
+    },
+    {
+      "id": "st_178",
+      "name": "青海卫视伴音",
+      "province": "青海",
+      "city": "青海",
+      "freq": "青海广播",
+      "desc": "电视伴音 · 清晰稳定",
+      "streamUrl": "https://piccpndali.v.myalicdn.com/audio/qinghai_2.m3u8"
+    },
+    {
+      "id": "st_179",
+      "name": "哈尔滨电视台 新闻综合频道",
+      "province": "黑龙江",
+      "city": "哈尔滨",
+      "freq": "哈尔滨广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://stream.hrbtv.net/xwzh/playlist.m3u8"
+    },
+    {
+      "id": "st_180",
+      "name": "哈尔滨交通广播",
+      "province": "黑龙江",
+      "city": "哈尔滨",
+      "freq": "哈尔滨广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://stream.hrbtv.net/jtpl/playlist.m3u8"
+    },
+    {
+      "id": "st_181",
+      "name": "哈尔滨文艺广播",
+      "province": "黑龙江",
+      "city": "哈尔滨",
+      "freq": "哈尔滨广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://stream.hrbtv.net/wypl/playlist.m3u8"
+    },
+    {
+      "id": "st_182",
+      "name": "黑龙江交通广播",
+      "province": "黑龙江",
+      "city": "黑龙江",
+      "freq": "黑龙江广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/4973/64k.mp3"
+    },
+    {
+      "id": "st_183",
+      "name": "黑龙江交通广播（HLS）",
+      "province": "黑龙江",
+      "city": "黑龙江",
+      "freq": "黑龙江广播",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4973.m3u8"
+    },
+    {
+      "id": "st_184",
+      "name": "黑龙江新闻广播（HLS）",
+      "province": "黑龙江",
+      "city": "黑龙江",
+      "freq": "黑龙江广播",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4974/64k.m3u8"
+    },
+    {
+      "id": "st_185",
+      "name": "黑龙江老年·少儿广播（HLS）",
+      "province": "黑龙江",
+      "city": "黑龙江",
+      "freq": "黑龙江广播",
+      "desc": "生活养生 · 暖心陪伴",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4972.m3u8"
+    },
+    {
+      "id": "st_186",
+      "name": "哈尔滨古典音乐广播",
+      "province": "黑龙江",
+      "city": "哈尔滨",
+      "freq": "哈尔滨广播",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/5022338/64k.mp3"
+    },
+    {
+      "id": "st_196",
+      "name": "中国之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ngcdn001.cnr.cn/live/zgzs/index.m3u8"
+    },
+    {
+      "id": "st_188",
+      "name": "故事广播-阿基米德故事会",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "评书相声 · 故事联播",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20500182/64k.mp3"
+    },
+    {
+      "id": "st_192",
+      "name": "经济之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ngcdn002.cnr.cn/live/jjzs/index.m3u8"
+    },
+    {
+      "id": "st_193",
+      "name": "CNR-2 经济之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://satellitepull.cnr.cn/live/wxjjzs/playlist.m3u8?wsSession=5849bb6c90cf7fc1a7e3eae9-174908108209742&wsIPSercert=f7b6cfa8467acd0836b62cf14aa786d3"
+    },
+    {
+      "id": "st_195",
+      "name": "CNR-9 文艺之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wxwyzs/playlist.m3u8?wsSession=d8b4488aebb72eb396f72a83-174705706427289&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6"
+    },
+    {
+      "id": "st_197",
+      "name": "CNR-10 老年之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://satellitepull.cnr.cn/live/wxlnzs/playlist.m3u8?wsSession=b560e2b8d5c24aef0be2a5c7-174709253203252&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6"
+    },
+    {
+      "id": "st_187",
+      "name": "国际新闻",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20500172/64k.mp3"
+    },
+    {
+      "id": "st_189",
+      "name": "CNR-3 音乐之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://ngcdn001.cnr.cn/live/yyzs/index.m3u8"
+    },
+    {
+      "id": "st_190",
+      "name": "顺德音乐之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20500150/64k.mp3"
+    },
+    {
+      "id": "st_191",
+      "name": "蒙古之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://api.xmgspace.me/api/vom-latest/"
+    },
+    {
+      "id": "st_194",
+      "name": "和谐铁路之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://stream.zeno.fm/gzsk9r47sc9uv"
+    },
+    {
+      "id": "st_198",
+      "name": "CNR-15 中国交通广播",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "实时路况 · 民生服务",
+      "streamUrl": "https://ngcdn002.cnr.cn/live/gsgljtgb/index.m3u8"
+    },
+    {
+      "id": "st_199",
+      "name": "CRI南海之声",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://sk.cri.cn/nhzs.m3u8"
+    },
+    {
+      "id": "st_200",
+      "name": "有线直播新闻台",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://cm61-10-2-143.hkcable.com.hk/live_freedirect/hd110_h.live/playlist.m3u8"
+    },
+    {
+      "id": "st_201",
+      "name": "新闻听天下",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "https://rscdn.ajmide.com/r_3067/nglive_3067.m3u8"
+    },
+    {
+      "id": "st_202",
+      "name": "有线新闻台",
+      "province": "全国",
+      "city": "全国",
+      "freq": "央广/全国",
+      "desc": "权威新闻 · 民生资讯",
+      "streamUrl": "http://cm61-10-2-143.hkcable.com.hk/live_freedirect/freehd209_h.live/playlist.m3u8"
+    },
+    {
+      "id": "sd_prov_1",
+      "name": "山东广播电视台综合广播",
+      "province": "山东",
+      "city": "山东",
+      "freq": "山东综合",
+      "desc": "全省新闻 · 权威资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20234/64k.m3u8"
+    },
+    {
+      "id": "sd_prov_2",
+      "name": "山东交通广播",
+      "province": "山东",
+      "city": "山东",
+      "freq": "FM 101.1",
+      "desc": "全省路况 · 民生热线",
+      "streamUrl": "http://audiolive302.iqilu.com/sdradioJiaotong/sdradio05/playlist.m3u8"
+    },
+    {
+      "id": "sd_prov_3",
+      "name": "山东经济广播",
+      "province": "山东",
+      "city": "山东",
+      "freq": "FM 98.6",
+      "desc": "齐鲁经济 · 生活服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20236/64k.m3u8"
+    },
+    {
+      "id": "sd_prov_4",
+      "name": "山东文艺广播",
+      "province": "山东",
+      "city": "山东",
+      "freq": "FM 97.5",
+      "desc": "曲艺戏曲 · 怀旧金曲",
+      "streamUrl": "https://lhttp.qtfm.cn/live/20238/64k.mp3"
+    },
+    {
+      "id": "sd_prov_5",
+      "name": "经典105·山东经典音乐广播",
+      "province": "山东",
+      "city": "山东",
+      "freq": "FM 105.0",
+      "desc": "经典老歌 · 舒缓伴听",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20240/64k.m3u8"
+    },
+    {
+      "id": "sd_prov_6",
+      "name": "山东音乐广播",
+      "province": "山东",
+      "city": "山东",
+      "freq": "FM 99.1",
+      "desc": "流行经典 · 伴听音乐",
+      "streamUrl": "http://audiolive302.iqilu.com/sdradioYinyue/sdradio07/playlist.m3u8"
+    },
+    {
+      "id": "sd_jn_1",
+      "name": "济南新闻综合广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 106.6",
+      "desc": "济南新闻 · 权威民生",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1667/64k.m3u8"
+    },
+    {
+      "id": "sd_jn_2",
+      "name": "济南交通广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 103.1",
+      "desc": "泉城路况 · 出行热线",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1669.m3u8"
+    },
+    {
+      "id": "sd_jn_3",
+      "name": "济南故事广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 104.3",
+      "desc": "评书故事 · 戏曲联播",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1672/64k.m3u8"
+    },
+    {
+      "id": "sd_jn_4",
+      "name": "济南经济广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 90.9",
+      "desc": "泉城经济 · 生活资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1668/64k.m3u8"
+    },
+    {
+      "id": "sd_jn_5",
+      "name": "济南文艺广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 93.6",
+      "desc": "文艺生活 · 经典老歌",
+      "streamUrl": "http://lhttp.qingting.fm/live/1670/64k.mp3"
+    },
+    {
+      "id": "sd_jn_6",
+      "name": "济南音乐广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 88.7",
+      "desc": "泉城音乐 · 轻松陪伴",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1671/64k.m3u8"
+    },
+    {
+      "id": "sd_jn_7",
+      "name": "济南都市广播",
+      "province": "山东",
+      "city": "济南",
+      "freq": "FM 97.4",
+      "desc": "都市生活 · 民生互动",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/5022333/64k.m3u8"
+    },
+    {
+      "id": "sd_qd_1",
+      "name": "青岛新闻广播",
+      "province": "山东",
+      "city": "青岛",
+      "freq": "FM 107.6",
+      "desc": "青岛新闻 · 民生资讯",
+      "streamUrl": "http://lhttp.qingting.fm/live/1673/64k.mp3"
+    },
+    {
+      "id": "sd_qd_2",
+      "name": "青岛交通广播",
+      "province": "山东",
+      "city": "青岛",
+      "freq": "FM 89.7",
+      "desc": "实时路况 · 交通服务",
+      "streamUrl": "http://lhttp.qingting.fm/live/1676/64k.mp3"
+    },
+    {
+      "id": "sd_qd_3",
+      "name": "青岛故事广播",
+      "province": "山东",
+      "city": "青岛",
+      "freq": "FM 95.2",
+      "desc": "评书故事 · 老年伴听",
+      "streamUrl": "http://lhttp.qingting.fm/live/4956/64k.mp3"
+    },
+    {
+      "id": "sd_jining_1",
+      "name": "济宁交通文艺广播",
+      "province": "山东",
+      "city": "济宁",
+      "freq": "FM 104.2",
+      "desc": "济宁路况 · 文艺生活",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20087/64k.m3u8"
+    },
+    {
+      "id": "sd_jining_2",
+      "name": "济宁生活广播",
+      "province": "山东",
+      "city": "济宁",
+      "freq": "FM 107.0",
+      "desc": "本地生活 · 民生服务",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4008.m3u8"
+    },
+    {
+      "id": "sd_zb_1",
+      "name": "淄博综合广播",
+      "province": "山东",
+      "city": "淄博",
+      "freq": "FM 89.0",
+      "desc": "淄博新闻 · 权威资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/1678.m3u8"
+    },
+    {
+      "id": "sd_lc_1",
+      "name": "聊城综合广播",
+      "province": "山东",
+      "city": "聊城",
+      "freq": "聊城综合",
+      "desc": "聊城新闻 · 本地要闻",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/5022264/64k.m3u8"
+    },
+    {
+      "id": "sd_lc_2",
+      "name": "聊城交通广播",
+      "province": "山东",
+      "city": "聊城",
+      "freq": "聊城交通",
+      "desc": "实时路况 · 民生热线",
+      "streamUrl": "https://lhttp.qtfm.cn/live/5022263/64k.mp3"
+    },
+    {
+      "id": "sd_ly_1",
+      "name": "临沂综合广播",
+      "province": "山东",
+      "city": "临沂",
+      "freq": "临沂综合",
+      "desc": "临沂新闻 · 民生资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/3992/64k.m3u8"
+    },
+    {
+      "id": "sd_ly_2",
+      "name": "临沂交通旅游广播",
+      "province": "山东",
+      "city": "临沂",
+      "freq": "临沂交通",
+      "desc": "临沂路况 · 旅游民生",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/3993/64k.m3u8"
+    },
+    {
+      "id": "sd_yt_1",
+      "name": "烟台综合广播",
+      "province": "山东",
+      "city": "烟台",
+      "freq": "FM 101.0",
+      "desc": "烟台新闻 · 本地资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1682/64k.mp3"
+    },
+    {
+      "id": "sd_yt_2",
+      "name": "烟台交通广播",
+      "province": "山东",
+      "city": "烟台",
+      "freq": "FM 103.0",
+      "desc": "烟台路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1684/64k.mp3"
+    },
+    {
+      "id": "sd_wf_1",
+      "name": "潍坊新闻广播",
+      "province": "山东",
+      "city": "潍坊",
+      "freq": "潍坊新闻",
+      "desc": "潍坊要闻 · 本地资讯",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/20320/64k.m3u8"
+    },
+    {
+      "id": "sd_wf_2",
+      "name": "潍坊交通广播",
+      "province": "山东",
+      "city": "潍坊",
+      "freq": "FM 107.0",
+      "desc": "潍坊路况 · 民生服务",
+      "streamUrl": "https://lhttp.qtfm.cn/live/4014/64k.mp3"
+    },
+    {
+      "id": "sd_zz_1",
+      "name": "枣庄综合广播",
+      "province": "山东",
+      "city": "枣庄",
+      "freq": "枣庄综合",
+      "desc": "枣庄新闻 · 本地资讯",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1686/64k.mp3"
+    },
+    {
+      "id": "sd_zz_2",
+      "name": "枣庄交通文艺广播",
+      "province": "山东",
+      "city": "枣庄",
+      "freq": "枣庄交通",
+      "desc": "枣庄路况 · 文艺生活",
+      "streamUrl": "https://lhttp.qtfm.cn/live/1688/64k.mp3"
+    },
+    {
+      "id": "sd_hz_1",
+      "name": "菏泽新闻广播",
+      "province": "山东",
+      "city": "菏泽",
+      "freq": "菏泽新闻",
+      "desc": "菏泽要闻 · 本地资讯",
+      "streamUrl": "http://live.hznet.tv:1935/live/live875/32k/tzwj_video.m3u8"
+    },
+    {
+      "id": "sd_dy_1",
+      "name": "东营交通音乐广播",
+      "province": "山东",
+      "city": "东营",
+      "freq": "FM 98.4",
+      "desc": "东营路况 · 经典音乐",
+      "streamUrl": "http://lhttp.qingting.fm/live/20142/64k.mp3"
+    },
+    {
+      "id": "sd_wh_1",
+      "name": "威海音乐广播",
+      "province": "山东",
+      "city": "威海",
+      "freq": "FM 90.7",
+      "desc": "威海音乐 · 轻松伴听",
+      "streamUrl": "https://lhttp-hw.qtfm.cn/live/15318612/64k.mp3"
+    },
+    {
+      "id": "sd_rz_1",
+      "name": "日照交通生活广播",
+      "province": "山东",
+      "city": "日照",
+      "freq": "日照交通",
+      "desc": "日照路况 · 民生生活",
+      "streamUrl": "https://ls-hw.qtfm.cn/live/4005.m3u8"
+    }
+  ]
+}

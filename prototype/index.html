@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老人收音机 APP 交互原型图（极简·大字·最稳最轻）</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 36px;
+      background: var(--background, #f4f4f5);
+      color: var(--foreground, #18181b);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.5;
+    }
+
+    .workbench {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) minmax(280px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workbench {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .side-panel {
+        width: 100%;
+        max-width: 460px;
+      }
+    }
+
+    /* ========== 手机外框 ========== */
+    .phone-stage {
+      width: 100%;
+      max-width: 396px;
+      margin: 0 auto;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      height: 780px;
+      border-radius: 36px;
+      padding: 12px;
+      background: #1c1917;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.08) inset;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      --app-bg: #FAF6F0;
+      --app-surface: #FFFFFF;
+      --app-surface-active: #FFF1EC;
+      --app-border: #E5DDD2;
+      --app-text: #1A1614;
+      --app-subtext: #57504A;
+      --app-accent: #C83825;
+      --app-accent-dark: #A52A1A;
+      --app-accent-soft: #FCE8E4;
+      --app-star: #D97706;
+      --app-star-bg: #FEF3C7;
+      --app-star-border: #F59E0B;
+      --app-player-bg: #FFFFFF;
+      --app-player-border: #DDD4C7;
+      --app-btn-bg: #F1EAE0;
+      --app-btn-text: #1A1614;
+      --fs-scale: 1;
+
+      position: relative;
+      flex: 1;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--app-bg);
+      color: var(--app-text);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .phone-screen.theme-dark {
+      --app-bg: #111315;
+      --app-surface: #1D2126;
+      --app-surface-active: #2E1A18;
+      --app-border: #333A42;
+      --app-text: #FAF9F6;
+      --app-subtext: #C2C8D0;
+      --app-accent: #F0523E;
+      --app-accent-dark: #D93B27;
+      --app-accent-soft: #3D1D19;
+      --app-star: #FBBF24;
+      --app-star-bg: #3B2E0D;
+      --app-star-border: #F59E0B;
+      --app-player-bg: #181B20;
+      --app-player-border: #333A42;
+      --app-btn-bg: #2A3038;
+      --app-btn-text: #FAF9F6;
+    }
+
+    .phone-screen.font-xlarge {
+      --fs-scale: 1.15;
+    }
+
+    /* 模拟安卓状态栏 */
+    .android-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 18px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--app-subtext);
+      background: var(--app-surface);
+      flex-shrink: 0;
+    }
+
+    /* APP 顶部栏：城市切换 + 定时关闭 */
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px 12px;
+      background: var(--app-surface);
+      border-bottom: 2px solid var(--app-border);
+      flex-shrink: 0;
+    }
+
+    .city-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--app-border);
+      background: var(--app-bg);
+      color: var(--app-text);
+      font-size: calc(19px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .city-btn:active {
+      transform: scale(0.97);
+    }
+
+    .city-btn .switch-tag {
+      font-size: calc(14px * var(--fs-scale));
+      font-weight: 700;
+      color: var(--app-accent);
+      background: var(--app-accent-soft);
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-left: 2px;
+    }
+
+    .timer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--app-border);
+      background: var(--app-bg);
+      color: var(--app-text);
+      font-size: calc(16px * var(--fs-scale));
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .timer-btn.active {
+      border-color: var(--app-accent);
+      background: var(--app-accent-soft);
+      color: var(--app-accent);
+    }
+
+    /* 弱网/提示条 */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: calc(16px * var(--fs-scale));
+      font-weight: 700;
+      border-bottom: 2px solid #F59E0B;
+      flex-shrink: 0;
+    }
+
+    .status-banner.show {
+      display: flex;
+    }
+
+    /* 主列表区域 */
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 18px;
+      scroll-behavior: smooth;
+    }
+
+    .app-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: var(--app-border);
+      border-radius: 99px;
+    }
+
+    .section-block {
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 4px 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: calc(20px * var(--fs-scale));
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-badge {
+      font-size: calc(13px * var(--fs-scale));
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--app-btn-bg);
+      color: var(--app-subtext);
+    }
+
+    .empty-fav-hint {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px dashed var(--app-border);
+      background: var(--app-surface);
+      color: var(--app-subtext);
+      font-size: calc(16px * var(--fs-scale));
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* 电台大卡片 */
+    .station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .station-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 12px;
+      border-radius: 18px;
+      border: 2px solid var(--app-border);
+      background: var(--app-surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+    }
+
+    .station-card:active {
+      transform: scale(0.985);
+    }
+
+    .station-card.playing {
+      border: 3px solid var(--app-accent);
+      background: var(--app-surface-active);
+      padding: 12px 11px;
+    }
+
+    .station-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .station-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .station-name {
+      font-size: calc(21px * var(--fs-scale));
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--app-text);
+      word-break: keep-all;
+    }
+
+    .playing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--app-accent);
+      color: #FFFFFF;
+      font-size: calc(13px * var(--fs-scale));
+      font-weight: 800;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      background: #FFFFFF;
+      border-radius: 2px;
+      animation: eq 0.8s infinite ease-in-out;
+    }
+
+    .wave-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .wave-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .wave-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+    .wave-bars.paused span {
+      animation: none;
+      height: 4px;
+    }
+
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    .station-meta {
+      margin-top: 4px;
+      font-size: calc(15px * var(--fs-scale));
+      font-weight: 600;
+      color: var(--app-subtext);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .freq-tag {
+      font-weight: 800;
+      color: var(--app-text);
+      background: var(--app-btn-bg);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: calc(14px * var(--fs-scale));
+    }
+
+    /* 大号带文字收藏按钮 */
+    .fav-btn {
+      flex-shrink: 0;
+      min-width: 82px;
+      min-height: 52px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--app-border);
+      background: var(--app-bg);
+      color: var(--app-text);
+      font-size: calc(15px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+      gap: 2px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .fav-btn:active {
+      transform: scale(0.94);
+    }
+
+    .fav-btn .star-icon {
+      font-size: calc(19px * var(--fs-scale));
+      line-height: 1;
+    }
+
+    .fav-btn.is-fav {
+      border-color: var(--app-star-border);
+      background: var(--app-star-bg);
+      color: var(--app-star);
+    }
+
+    /* ========== 底部常驻超大播放器 ========== */
+    .player-dock {
+      flex-shrink: 0;
+      background: var(--app-player-bg);
+      border-top: 3px solid var(--app-player-border);
+      padding: 12px 14px 14px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .now-playing-info {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .now-title {
+      font-size: calc(22px * var(--fs-scale));
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--app-text);
+    }
+
+    .now-status {
+      flex-shrink: 0;
+      font-size: calc(14px * var(--fs-scale));
+      font-weight: 800;
+      color: var(--app-accent);
+    }
+
+    .player-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ctrl-btn {
+      min-height: 60px;
+      border-radius: 16px;
+      border: 2px solid var(--app-border);
+      background: var(--app-btn-bg);
+      color: var(--app-btn-text);
+      font-size: calc(17px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--app-accent);
+      border-color: var(--app-accent-dark);
+      color: #FFFFFF;
+      font-size: calc(21px * var(--fs-scale));
+      box-shadow: 0 4px 12px rgba(200, 56, 37, 0.3);
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vol-btn {
+      min-width: 68px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--app-border);
+      background: var(--app-bg);
+      color: var(--app-text);
+      font-size: calc(15px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .vol-btn:active {
+      transform: scale(0.95);
+    }
+
+    .vol-bar-wrap {
+      flex: 1;
+      height: 14px;
+      border-radius: 99px;
+      background: var(--app-btn-bg);
+      overflow: hidden;
+      border: 1px solid var(--app-border);
+    }
+
+    .vol-bar-fill {
+      height: 100%;
+      background: var(--app-accent);
+      border-radius: 99px;
+      transition: width 0.15s ease;
+    }
+
+    .vol-num {
+      min-width: 42px;
+      text-align: right;
+      font-size: calc(14px * var(--fs-scale));
+      font-weight: 800;
+      color: var(--app-subtext);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ========== 底部弹出面板（切换城市 / 睡眠定时） ========== */
+    .sheet-mask {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      z-index: 20;
+    }
+
+    .sheet-mask.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-height: 82%;
+      background: var(--app-surface);
+      color: var(--app-text);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: calc(22px * var(--fs-scale));
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sheet-option {
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--app-border);
+      background: var(--app-bg);
+      color: var(--app-text);
+      font-size: calc(19px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-option.selected {
+      border: 3px solid var(--app-accent);
+      background: var(--app-accent-soft);
+      color: var(--app-accent);
+    }
+
+    .sheet-auto-btn {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--app-accent);
+      background: var(--app-accent-soft);
+      color: var(--app-accent);
+      font-size: calc(18px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sheet-close-btn {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--app-border);
+      background: var(--app-btn-bg);
+      color: var(--app-text);
+      font-size: calc(19px * var(--fs-scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 大字 Toast 提示 */
+    .app-toast {
+      position: absolute;
+      left: 50%;
+      top: 76px;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(24, 24, 27, 0.94);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ========== 右侧原型评审控制台 ========== */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-card {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #e4e4e7);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .panel-card h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--foreground, #18181b);
+    }
+
+    .panel-card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--foreground, #18181b);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-foreground, #71717a);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--foreground, #18181b);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #d4d4d8);
+      background: var(--background, #f4f4f5);
+      color: var(--foreground, #18181b);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--primary, #C83825);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #C83825);
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted-foreground, #52525b);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .spec-list strong {
+      color: var(--foreground, #18181b);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .arch-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--background, #f4f4f5);
+      border: 1px solid var(--border, #e4e4e7);
+    }
+
+    .arch-k {
+      font-size: 12px;
+      color: var(--muted-foreground, #71717a);
+      margin-bottom: 2px;
+    }
+
+    .arch-v {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--foreground, #18181b);
+    }
+  </style>
+</head>
+<body>
+  <div class="workbench">
+    <!-- 左侧：可交互安卓手机原型 -->
+    <div class="phone-stage">
+      <div class="phone-frame">
+        <div id="phoneScreen" class="phone-screen">
+          <div class="android-statusbar">
+            <span id="statusTime">16:55</span>
+            <span>Wi-Fi · 电量 86%</span>
+          </div>
+
+          <!-- 顶部城市 + 睡眠定时 -->
+          <header class="app-topbar">
+            <button id="cityBtn" class="city-btn" type="button" title="点击切换所在城市">
+              <span>📍</span>
+              <span id="cityName">成都</span>
+              <span class="switch-tag">切换</span>
+            </button>
+            <button id="timerBtn" class="timer-btn" type="button" title="设置定时关闭">
+              <span>⏰</span>
+              <span id="timerLabel">定时</span>
+            </button>
+          </header>
+
+          <!-- 弱网自动重连提示条 -->
+          <div id="statusBanner" class="status-banner"></div>
+
+          <!-- 首页主列表：收藏置顶 + 本地优先 + 央广精选 -->
+          <main class="app-scroll">
+            <!-- 区块 1：我的收藏 -->
+            <section class="section-block" id="favSection">
+              <div class="section-header">
+                <h2 class="section-title">★ 我的收藏</h2>
+                <span class="section-badge" id="favCount">2 个电台</span>
+              </div>
+              <div id="favList" class="station-list"></div>
+            </section>
+
+            <!-- 区块 2：本地电台（首页优先展示） -->
+            <section class="section-block">
+              <div class="section-header">
+                <h2 class="section-title" id="localTitle">📻 成都本地电台</h2>
+                <span class="section-badge">优先推荐</span>
+              </div>
+              <div id="localList" class="station-list"></div>
+            </section>
+
+            <!-- 区块 3：央广与全国常听 -->
+            <section class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">🇨🇳 央广 · 全国常听</h2>
+                <span class="section-badge">精选</span>
+              </div>
+              <div id="nationalList" class="station-list"></div>
+            </section>
+          </main>
+
+          <!-- 底部常驻超大播放器 -->
+          <footer class="player-dock">
+            <div class="now-playing-info">
+              <div id="nowTitle" class="now-title">成都交通广播</div>
+              <div id="nowStatus" class="now-status">正在播放</div>
+            </div>
+
+            <div class="player-controls">
+              <button id="prevBtn" class="ctrl-btn" type="button">⏮ 上一台</button>
+              <button id="playPauseBtn" class="ctrl-btn primary" type="button">⏸ 暂停</button>
+              <button id="nextBtn" class="ctrl-btn" type="button">下一台 ⏭</button>
+            </div>
+
+            <div class="volume-row">
+              <button id="volDownBtn" class="vol-btn" type="button">🔈 音量-</button>
+              <div class="vol-bar-wrap" aria-label="音量条">
+                <div id="volFill" class="vol-bar-fill" style="width: 70%;"></div>
+              </div>
+              <span id="volNum" class="vol-num">70%</span>
+              <button id="volUpBtn" class="vol-btn" type="button">🔊 音量+</button>
+            </div>
+          </footer>
+
+          <!-- 大字 Toast -->
+          <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
+
+          <!-- 弹窗 1：切换城市 -->
+          <div id="citySheet" class="sheet-mask" role="dialog" aria-modal="true">
+            <div class="sheet-panel">
+              <h3 class="sheet-title">选择收听城市</h3>
+              <button id="autoLocateBtn" class="sheet-auto-btn" type="button">📡 自动识别当前城市（免权限弹窗）</button>
+              <div id="cityGrid" class="sheet-grid"></div>
+              <button id="closeCitySheet" class="sheet-close-btn" type="button">关闭返回</button>
+            </div>
+          </div>
+
+          <!-- 弹窗 2：睡眠定时 -->
+          <div id="timerSheet" class="sheet-mask" role="dialog" aria-modal="true">
+            <div class="sheet-panel">
+              <h3 class="sheet-title">设置定时自动关闭</h3>
+              <div id="timerGrid" class="sheet-grid"></div>
+              <button id="closeTimerSheet" class="sheet-close-btn" type="button">关闭返回</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：原型体验控制台 & 设计架构说明 -->
+    <aside class="side-panel">
+      <div class="panel-card">
+        <h1>老人收音机 APP · 交互原型</h1>
+        <p class="subtitle">直接点击左侧手机屏幕体验：一点即播、收藏立即置顶、切换本地城市、上一台/下一台、音量与定时关闭。</p>
+      </div>
+
+      <div class="panel-card">
+        <h2>🎛️ 适老化效果实时切换</h2>
+        <div class="control-group">
+          <div class="control-row">
+            <span class="control-label">字号档位</span>
+            <div class="seg-group">
+              <button class="seg-btn active" data-font="large" type="button">标准大字 (22sp)</button>
+              <button class="seg-btn" data-font="xlarge" type="button">超大关怀 (26sp)</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">高对比配色</span>
+            <div class="seg-group">
+              <button class="seg-btn active" data-theme="light" type="button">护眼暖白（推荐）</button>
+              <button class="seg-btn" data-theme="dark" type="button">夜间深黑</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">语音播报台名</span>
+            <div class="seg-group">
+              <button id="ttsToggleBtn" class="seg-btn" type="button">已关闭（点此开启试听）</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="control-label">场景演示</span>
+            <div class="demo-actions">
+              <button id="simReconnectBtn" class="seg-btn" type="button">📶 模拟断网自动重连</button>
+              <button id="resetDemoBtn" class="seg-btn" type="button">↺ 恢复默认演示数据</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>✅ 核心交互设计要点（直接对应需求）</h2>
+        <ul class="spec-list">
+          <li><strong>单页零迷路</strong>：打开即首页，无登录、无广告、无多级复杂菜单；点卡片直接播，不跳二级页面。</li>
+          <li><strong>首页收藏置顶</strong>：每张卡片右侧是大号带文字按钮（<code>☆ 收藏</code> / <code>★ 已收藏</code>），收藏后立刻出现在首页最上方。</li>
+          <li><strong>本地电台优先</strong>：通过 IP 静默识别城市（不弹复杂权限窗），首页紧随收藏列出本地广播，顶部可一键切换老家城市。</li>
+          <li><strong>底部盲操大控台</strong>：固定超高对比度【播放/暂停】【上一台/下一台】与屏幕【音量±】，解决老人摸不到侧边按键的问题。</li>
+          <li><strong>弱网容错</strong>：网络波动时不报错死机，自动静默重连并用大字提示“正在重新连接”。</li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <h2>⚙️ 推荐原生落地架构（最稳 · 最轻）</h2>
+        <div class="arch-grid">
+          <div class="arch-item">
+            <div class="arch-k">开发框架</div>
+            <div class="arch-v">Kotlin + Jetpack Compose</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-k">播放与后台引擎</div>
+            <div class="arch-v">AndroidX Media3 (ExoPlayer)</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-k">定位与存储</div>
+            <div class="arch-v">IP 静默定位 + DataStore</div>
+          </div>
+          <div class="arch-item">
+            <div class="arch-k">包体与兼容性</div>
+            <div class="arch-v">约 6~8 MB · Android 7.0+</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const CITY_DATA = {
+      '成都': [
+        { id: 'cd-jt', name: '成都交通广播', freq: 'FM 91.4', desc: '实时路况 · 民生热线', city: '成都' },
+        { id: 'cd-xw', name: '成都新闻广播', freq: 'FM 99.8', desc: '本地新闻 · 权威资讯', city: '成都' },
+        { id: 'cd-sc-xw', name: '四川新闻广播', freq: 'FM 98.1', desc: '全省要闻 · 民生服务', city: '成都' },
+        { id: 'cd-sc-xq', name: '四川文艺戏曲台', freq: 'FM 90.0', desc: '川剧 · 评书 · 怀旧金曲', city: '成都' }
+      ],
+      '北京': [
+        { id: 'bj-jt', name: '北京交通广播', freq: 'FM 103.9', desc: '一路畅通 · 实时路况', city: '北京' },
+        { id: 'bj-xw', name: '北京新闻广播', freq: 'FM 100.6', desc: '京城早晚新闻 · 政策解读', city: '北京' },
+        { id: 'bj-wy', name: '北京文艺广播', freq: 'FM 87.6', desc: '相声 · 评书 · 戏曲', city: '北京' },
+        { id: 'bj-yy', name: '北京音乐广播', freq: 'FM 97.4', desc: '经典老歌 · 舒缓陪伴', city: '北京' }
+      ],
+      '上海': [
+        { id: 'sh-xw', name: '上海新闻广播', freq: 'FM 93.4', desc: '市民与社会 · 本地要闻', city: '上海' },
+        { id: 'sh-jt', name: '上海交通广播', freq: 'FM 105.7', desc: '实时路况 · 出行服务', city: '上海' },
+        { id: 'sh-xq', name: '上海戏曲广播', freq: 'FM 97.2', desc: '越剧 · 沪剧 · 评弹', city: '上海' },
+        { id: 'sh-gs', name: '上海故事广播', freq: 'FM 107.2', desc: '长篇评书 · 广播剧', city: '上海' }
+      ],
+      '广州': [
+        { id: 'gz-xw', name: '广州新闻资讯广播', freq: 'FM 96.2', desc: '羊城早报 · 粤语资讯', city: '广州' },
+        { id: 'gz-jt', name: '羊城交通广播', freq: 'FM 105.2', desc: '实时路况 · 粤语民生', city: '广州' },
+        { id: 'gz-gd-zs', name: '广东珠江经济台', freq: 'FM 97.4', desc: '粤语金曲 · 健康养生', city: '广州' },
+        { id: 'gz-gd-xq', name: '广东南方生活广播', freq: 'FM 93.6', desc: '粤剧粤曲 · 讲古评书', city: '广州' }
+      ],
+      '武汉': [
+        { id: 'wh-jt', name: '武汉交通广播', freq: 'FM 89.6', desc: '江城路况 · 民生热线', city: '武汉' },
+        { id: 'wh-xw', name: '武汉新闻综合广播', freq: 'FM 88.4', desc: '本地新闻 · 政策解答', city: '武汉' },
+        { id: 'wh-hb-zh', name: '湖北之声', freq: 'FM 104.6', desc: '荆楚要闻 · 养生专栏', city: '武汉' },
+        { id: 'wh-hb-xq', name: '楚天交通与戏曲', freq: 'FM 92.7', desc: '汉剧楚剧 · 经典老歌', city: '武汉' }
+      ],
+      '郑州': [
+        { id: 'zz-hn-xq', name: '河南戏曲广播', freq: 'FM 97.6', desc: '豫剧名段 · 梨园春精选', city: '郑州' },
+        { id: 'zz-hn-jt', name: '河南交通广播', freq: 'FM 104.1', desc: '中原路况 · 帮办服务', city: '郑州' },
+        { id: 'zz-xw', name: '郑州新闻广播', freq: 'FM 98.6', desc: '本地要闻 · 惠民消息', city: '郑州' },
+        { id: 'zz-hn-xw', name: '河南新闻广播', freq: 'FM 95.4', desc: '全省新闻 · 农情天气', city: '郑州' }
+      ],
+      '沈阳': [
+        { id: 'sy-jt', name: '沈阳交通广播', freq: 'FM 98.6', desc: '沈阳路况 · 百姓热线', city: '沈阳' },
+        { id: 'sy-xw', name: '沈阳新闻综合广播', freq: 'FM 104.5', desc: '早晚新闻 · 民生服务', city: '沈阳' },
+        { id: 'sy-ln-zs', name: '辽宁之声', freq: 'FM 102.9', desc: '全省要闻 · 评书联播', city: '沈阳' },
+        { id: 'sy-ln-wy', name: '辽宁文艺广播', freq: 'FM 95.9', desc: '评书 · 二人转 · 老歌', city: '沈阳' }
+      ],
+      '西安': [
+        { id: 'xa-sx-xq', name: '陕西戏曲广播', freq: 'FM 107.8', desc: '秦腔经典 · 名家名段', city: '西安' },
+        { id: 'xa-jt', name: '西安交通旅游广播', freq: 'FM 104.3', desc: '古城路况 · 民生服务', city: '西安' },
+        { id: 'xa-xw', name: '西安新闻广播', freq: 'FM 95.0', desc: '本地要闻 · 政风行风', city: '西安' },
+        { id: 'xa-sx-xw', name: '陕西新闻广播', freq: 'FM 106.6', desc: '三秦早报 · 健康生活', city: '西安' }
+      ]
+    };
+
+    const NATIONAL_STATIONS = [
+      { id: 'cnr-1', name: '中国之声', freq: '央广一套', desc: '全国新闻 · 新闻和报纸摘要', city: '全国' },
+      { id: 'cnr-11', name: '中国戏曲广播', freq: '央广戏曲', desc: '京剧 · 评剧 · 越剧 · 豫剧', city: '全国' },
+      { id: 'cnr-3', name: '经典音乐广播', freq: '央广音乐', desc: '怀旧金曲 · 民乐伴听', city: '全国' },
+      { id: 'cnr-story', name: '中华评书联播', freq: '曲艺精选', desc: '单田芳 · 田连元 · 袁阔成', city: '全国' }
+    ];
+
+    const TIMER_OPTIONS = [
+      { value: 0, label: '不关闭' },
+      { value: 15, label: '15 分钟后' },
+      { value: 30, label: '30 分钟后' },
+      { value: 60, label: '60 分钟后' }
+    ];
+
+    const state = {
+      city: '成都',
+      favorites: ['cd-jt', 'cnr-1'],
+      currentId: 'cd-jt',
+      isPlaying: true,
+      isConnecting: false,
+      volume: 70,
+      sleepMinutes: 0,
+      ttsEnabled: false
+    };
+
+    let toastTimer = null;
+    let connectTimer = null;
+
+    function getAllStationsMap() {
+      const map = new Map();
+      Object.values(CITY_DATA).flat().forEach(s => map.set(s.id, s));
+      NATIONAL_STATIONS.forEach(s => map.set(s.id, s));
+      return map;
+    }
+
+    const ALL_STATIONS = getAllStationsMap();
+
+    function getPlayableOrder() {
+      const favStations = state.favorites.map(id => ALL_STATIONS.get(id)).filter(Boolean);
+      const localStations = CITY_DATA[state.city] || [];
+      const seen = new Set();
+      const ordered = [];
+      [...favStations, ...localStations, ...NATIONAL_STATIONS].forEach(s => {
+        if (!seen.has(s.id)) {
+          seen.add(s.id);
+          ordered.push(s);
+        }
+      });
+      return ordered;
+    }
+
+    function speakText(text) {
+      if (!state.ttsEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('appToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function selectStation(id) {
+      const station = ALL_STATIONS.get(id);
+      if (!station) return;
+
+      if (state.currentId === id && state.isPlaying && !state.isConnecting) {
+        state.isPlaying = false;
+        showToast('已暂停播放');
+        renderAll();
+        return;
+      }
+
+      state.currentId = id;
+      state.isConnecting = true;
+      state.isPlaying = true;
+      renderAll();
+
+      clearTimeout(connectTimer);
+      connectTimer = setTimeout(() => {
+        state.isConnecting = false;
+        renderAll();
+        speakText('正在播放，' + station.name);
+      }, 360);
+    }
+
+    function toggleFavorite(id, event) {
+      event.stopPropagation();
+      const station = ALL_STATIONS.get(id);
+      if (!station) return;
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('已取消收藏：' + station.name);
+      } else {
+        state.favorites.unshift(id);
+        showToast('已收藏到首页：' + station.name);
+      }
+      renderAll();
+    }
+
+    function createStationCard(station) {
+      const isCurrent = state.currentId === station.id;
+      const isFav = state.favorites.includes(station.id);
+
+      const card = document.createElement('div');
+      card.className = 'station-card' + (isCurrent ? ' playing' : '');
+      card.onclick = () => selectStation(station.id);
+
+      let badgeHtml = '';
+      if (isCurrent) {
+        const statusWord = state.isConnecting ? '连接中…' : (state.isPlaying ? '正在播放' : '已暂停');
+        const waveClass = state.isPlaying && !state.isConnecting ? 'wave-bars' : 'wave-bars paused';
+        badgeHtml = `<span class="playing-pill"><span class="${waveClass}"><span></span><span></span><span></span></span>${statusWord}</span>`;
+      }
+
+      card.innerHTML = `
+        <div class="station-main">
+          <div class="station-name-row">
+            <span class="station-name">${station.name}</span>
+            ${badgeHtml}
+          </div>
+          <div class="station-meta">
+            <span class="freq-tag">${station.freq}</span>
+            <span>${station.desc}</span>
+          </div>
+        </div>
+        <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" aria-label="${isFav ? '取消收藏' : '收藏电台'}">
+          <span class="star-icon">${isFav ? '★' : '☆'}</span>
+          <span>${isFav ? '已收藏' : '收藏'}</span>
+        </button>
+      `;
+
+      card.querySelector('.fav-btn').addEventListener('click', (e) => toggleFavorite(station.id, e));
+      return card;
+    }
+
+    function renderAll() {
+      // 顶部城市与定时
+      document.getElementById('cityName').textContent = state.city;
+      document.getElementById('localTitle').textContent = `📻 ${state.city}本地电台`;
+
+      const timerBtn = document.getElementById('timerBtn');
+      const timerLabel = document.getElementById('timerLabel');
+      if (state.sleepMinutes > 0) {
+        timerBtn.classList.add('active');
+        timerLabel.textContent = `${state.sleepMinutes}分`;
+      } else {
+        timerBtn.classList.remove('active');
+        timerLabel.textContent = '定时';
+      }
+
+      // 区块 1：我的收藏
+      const favList = document.getElementById('favList');
+      const favCount = document.getElementById('favCount');
+      favList.innerHTML = '';
+      const favStations = state.favorites.map(id => ALL_STATIONS.get(id)).filter(Boolean);
+      favCount.textContent = `${favStations.length} 个电台`;
+
+      if (favStations.length === 0) {
+        favList.innerHTML = '<div class="empty-fav-hint">还没有收藏电台，点击下方任意电台右侧“☆ 收藏”即可置顶显示</div>';
+      } else {
+        favStations.forEach(s => favList.appendChild(createStationCard(s)));
+      }
+
+      // 区块 2：本地电台
+      const localList = document.getElementById('localList');
+      localList.innerHTML = '';
+      (CITY_DATA[state.city] || []).forEach(s => localList.appendChild(createStationCard(s)));
+
+      // 区块 3：全国精选
+      const nationalList = document.getElementById('nationalList');
+      nationalList.innerHTML = '';
+      NATIONAL_STATIONS.forEach(s => nationalList.appendChild(createStationCard(s)));
+
+      // 底部播放器
+      const cur = ALL_STATIONS.get(state.currentId) || NATIONAL_STATIONS[0];
+      document.getElementById('nowTitle').textContent = cur.name;
+
+      let statusText = state.isConnecting ? '正在连接…' : (state.isPlaying ? '正在播放' : '已暂停');
+      if (state.sleepMinutes > 0 && state.isPlaying && !state.isConnecting) {
+        statusText = `${state.sleepMinutes}分钟后关`;
+      }
+      document.getElementById('nowStatus').textContent = statusText;
+
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      playPauseBtn.textContent = state.isPlaying ? '⏸ 暂停' : '▶ 播放';
+
+      document.getElementById('volFill').style.width = `${state.volume}%`;
+      document.getElementById('volNum').textContent = `${state.volume}%`;
+    }
+
+    // 底部播放控制
+    document.getElementById('playPauseBtn').addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      state.isConnecting = false;
+      const cur = ALL_STATIONS.get(state.currentId);
+      if (state.isPlaying && cur) {
+        speakText('继续播放，' + cur.name);
+      }
+      renderAll();
+    });
+
+    function switchAdjacent(step) {
+      const order = getPlayableOrder();
+      if (!order.length) return;
+      const idx = order.findIndex(s => s.id === state.currentId);
+      const nextIdx = (idx + step + order.length) % order.length;
+      selectStation(order[nextIdx].id);
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => switchAdjacent(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => switchAdjacent(1));
+
+    document.getElementById('volDownBtn').addEventListener('click', () => {
+      state.volume = Math.max(0, state.volume - 10);
+      renderAll();
+    });
+    document.getElementById('volUpBtn').addEventListener('click', () => {
+      state.volume = Math.min(100, state.volume + 10);
+      renderAll();
+    });
+
+    // 城市切换面板
+    const citySheet = document.getElementById('citySheet');
+    const cityGrid = document.getElementById('cityGrid');
+
+    function openCitySheet() {
+      cityGrid.innerHTML = '';
+      Object.keys(CITY_DATA).forEach(city => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sheet-option' + (city === state.city ? ' selected' : '');
+        btn.textContent = city;
+        btn.onclick = () => {
+          state.city = city;
+          citySheet.classList.remove('open');
+          showToast(`已切换为：${city}本地电台`);
+          speakText(`已切换到${city}本地电台`);
+          renderAll();
+        };
+        cityGrid.appendChild(btn);
+      });
+      citySheet.classList.add('open');
+    }
+
+    document.getElementById('cityBtn').addEventListener('click', openCitySheet);
+    document.getElementById('closeCitySheet').addEventListener('click', () => citySheet.classList.remove('open'));
+    document.getElementById('autoLocateBtn').addEventListener('click', () => {
+      state.city = '成都';
+      citySheet.classList.remove('open');
+      showToast('已通过网络自动识别：成都');
+      renderAll();
+    });
+
+    // 定时关闭面板
+    const timerSheet = document.getElementById('timerSheet');
+    const timerGrid = document.getElementById('timerGrid');
+
+    function openTimerSheet() {
+      timerGrid.innerHTML = '';
+      TIMER_OPTIONS.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sheet-option' + (opt.value === state.sleepMinutes ? ' selected' : '');
+        btn.textContent = opt.label;
+        btn.onclick = () => {
+          state.sleepMinutes = opt.value;
+          timerSheet.classList.remove('open');
+          showToast(opt.value === 0 ? '已关闭定时功能' : `已设置 ${opt.value} 分钟后自动关闭`);
+          renderAll();
+        };
+        timerGrid.appendChild(btn);
+      });
+      timerSheet.classList.add('open');
+    }
+
+    document.getElementById('timerBtn').addEventListener('click', openTimerSheet);
+    document.getElementById('closeTimerSheet').addEventListener('click', () => timerSheet.classList.remove('open'));
+
+    // 点击遮罩关闭弹窗
+    [citySheet, timerSheet].forEach(mask => {
+      mask.addEventListener('click', (e) => {
+        if (e.target === mask) mask.classList.remove('open');
+      });
+    });
+
+    // 右侧评审控制台
+    const phoneScreen = document.getElementById('phoneScreen');
+
+    document.querySelectorAll('[data-font]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        phoneScreen.classList.toggle('font-xlarge', btn.dataset.font === 'xlarge');
+      });
+    });
+
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        phoneScreen.classList.toggle('theme-dark', btn.dataset.theme === 'dark');
+      });
+    });
+
+    const ttsBtn = document.getElementById('ttsToggleBtn');
+    ttsBtn.addEventListener('click', () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      ttsBtn.classList.toggle('active', state.ttsEnabled);
+      ttsBtn.textContent = state.ttsEnabled ? '已开启（点击电台自动读台名）' : '已关闭（点此开启试听）';
+      if (state.ttsEnabled) {
+        speakText('语音播报已开启，点击电台即可听见台名');
+      }
+    });
+
+    document.getElementById('simReconnectBtn').addEventListener('click', () => {
+      const banner = document.getElementById('statusBanner');
+      state.isConnecting = true;
+      banner.textContent = '📶 网络信号弱，正在为您自动重新连接…';
+      banner.classList.add('show');
+      renderAll();
+
+      setTimeout(() => {
+        state.isConnecting = false;
+        state.isPlaying = true;
+        banner.classList.remove('show');
+        showToast('网络已恢复，继续播放');
+        renderAll();
+      }, 2200);
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state.city = '成都';
+      state.favorites = ['cd-jt', 'cnr-1'];
+      state.currentId = 'cd-jt';
+      state.isPlaying = true;
+      state.isConnecting = false;
+      state.volume = 70;
+      state.sleepMinutes = 0;
+      showToast('已恢复默认状态');
+      renderAll();
+    });
+
+    // 初始化时间与界面
+    const now = new Date();
+    document.getElementById('statusTime').textContent =
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    renderAll();
+  </script>
+</body>
+</html>

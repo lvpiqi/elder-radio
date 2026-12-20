@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 部分国内省市公开广播直播流使用 HTTP 协议，放行明文音频流 -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
